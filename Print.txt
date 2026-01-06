@@ -1,0 +1,3000 @@
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pygments
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                filters
+d-----         10/4/2025   5:28 PM                formatters
+d-----         10/4/2025   5:28 PM                lexers
+d-----         10/4/2025   5:28 PM                styles
+-a----         10/4/2025   5:28 PM           2983 __init__.py
+-a----         10/4/2025   5:28 PM            353 __main__.py
+-a----         10/4/2025   5:28 PM          23685 cmdline.py
+-a----         10/4/2025   5:28 PM           1697 console.py
+-a----         10/4/2025   5:28 PM           1938 filter.py
+-a----         10/4/2025   5:28 PM           4178 formatter.py
+-a----         10/4/2025   5:28 PM          34618 lexer.py
+-a----         10/4/2025   5:28 PM            986 modeline.py
+-a----         10/4/2025   5:28 PM           2591 plugin.py
+-a----         10/4/2025   5:28 PM           3072 regexopt.py
+-a----         10/4/2025   5:28 PM           3092 scanner.py
+-a----         10/4/2025   5:28 PM           6882 sphinxext.py
+-a----         10/4/2025   5:28 PM           6257 style.py
+-a----         10/4/2025   5:28 PM           6184 token.py
+-a----         10/4/2025   5:28 PM          63223 unistring.py
+-a----         10/4/2025   5:28 PM          10230 util.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pygments\filters
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          40386 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pygments\formatters
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           5424 __init__.py
+-a----         10/4/2025   5:28 PM           4176 _mapping.py
+-a----         10/4/2025   5:28 PM           3314 bbcode.py
+-a----         10/4/2025   5:28 PM           5094 groff.py
+-a----         10/4/2025   5:28 PM          35610 html.py
+-a----         10/4/2025   5:28 PM          21938 img.py
+-a----         10/4/2025   5:28 PM           4981 irc.py
+-a----         10/4/2025   5:28 PM          19351 latex.py
+-a----         10/4/2025   5:28 PM           5073 other.py
+-a----         10/4/2025   5:28 PM           2212 pangomarkup.py
+-a----         10/4/2025   5:28 PM           5014 rtf.py
+-a----         10/4/2025   5:28 PM           7335 svg.py
+-a----         10/4/2025   5:28 PM           4674 terminal.py
+-a----         10/4/2025   5:28 PM          11753 terminal256.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pygments\lexers
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          12130 __init__.py
+-a----         10/4/2025   5:28 PM          72281 _mapping.py
+-a----         10/4/2025   5:28 PM          53424 python.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pygments\styles
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3700 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pyparsing
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                diagram
+-a----         10/4/2025   5:28 PM           9116 __init__.py
+-a----         10/4/2025   5:28 PM           6567 actions.py
+-a----         10/4/2025   5:28 PM          13387 common.py
+-a----         10/4/2025   5:28 PM         224445 core.py
+-a----         10/4/2025   5:28 PM           9523 exceptions.py
+-a----         10/4/2025   5:28 PM          38646 helpers.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM          26692 results.py
+-a----         10/4/2025   5:28 PM          13488 testing.py
+-a----         10/4/2025   5:28 PM          10646 unicode.py
+-a----         10/4/2025   5:28 PM           8670 util.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pyparsing\diagram
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          24215 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                _in_process
+-a----         10/4/2025   5:28 PM            491 __init__.py
+-a----         10/4/2025   5:28 PM            138 _compat.py
+-a----         10/4/2025   5:28 PM          11920 _impl.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            546 __init__.py
+-a----         10/4/2025   5:28 PM          10927 _in_process.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\requests
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           5169 __init__.py
+-a----         10/4/2025   5:28 PM            435 __version__.py
+-a----         10/4/2025   5:28 PM           1495 _internal_utils.py
+-a----         10/4/2025   5:28 PM          19697 adapters.py
+-a----         10/4/2025   5:28 PM           6449 api.py
+-a----         10/4/2025   5:28 PM          10187 auth.py
+-a----         10/4/2025   5:28 PM            575 certs.py
+-a----         10/4/2025   5:28 PM           1286 compat.py
+-a----         10/4/2025   5:28 PM          18560 cookies.py
+-a----         10/4/2025   5:28 PM           3823 exceptions.py
+-a----         10/4/2025   5:28 PM           3879 help.py
+-a----         10/4/2025   5:28 PM            733 hooks.py
+-a----         10/4/2025   5:28 PM          35288 models.py
+-a----         10/4/2025   5:28 PM            695 packages.py
+-a----         10/4/2025   5:28 PM          30373 sessions.py
+-a----         10/4/2025   5:28 PM           4235 status_codes.py
+-a----         10/4/2025   5:28 PM           2912 structures.py
+-a----         10/4/2025   5:28 PM          33460 utils.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\resolvelib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                compat
+-a----         10/4/2025   5:28 PM            537 __init__.py
+-a----         10/4/2025   5:28 PM           5871 providers.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           1601 reporters.py
+-a----         10/4/2025   5:28 PM          20511 resolvers.py
+-a----         10/4/2025   5:28 PM           4963 structs.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\resolvelib\compat
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM              0 __init__.py
+-a----         10/4/2025   5:28 PM            156 collections_abc.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\rich
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           6090 __init__.py
+-a----         10/4/2025   5:28 PM           8478 __main__.py
+-a----         10/4/2025   5:28 PM          10096 _cell_widths.py
+-a----         10/4/2025   5:28 PM         140235 _emoji_codes.py
+-a----         10/4/2025   5:28 PM           1064 _emoji_replace.py
+-a----         10/4/2025   5:28 PM           2100 _export_format.py
+-a----         10/4/2025   5:28 PM            265 _extension.py
+-a----         10/4/2025   5:28 PM            799 _fileno.py
+-a----         10/4/2025   5:28 PM           9695 _inspect.py
+-a----         10/4/2025   5:28 PM           3225 _log_render.py
+-a----         10/4/2025   5:28 PM           1236 _loop.py
+-a----         10/4/2025   5:28 PM           1387 _null_file.py
+-a----         10/4/2025   5:28 PM           7063 _palettes.py
+-a----         10/4/2025   5:28 PM            423 _pick.py
+-a----         10/4/2025   5:28 PM           5472 _ratio.py
+-a----         10/4/2025   5:28 PM          19919 _spinners.py
+-a----         10/4/2025   5:28 PM            351 _stack.py
+-a----         10/4/2025   5:28 PM            417 _timer.py
+-a----         10/4/2025   5:28 PM          22820 _win32_console.py
+-a----         10/4/2025   5:28 PM           1926 _windows.py
+-a----         10/4/2025   5:28 PM           2783 _windows_renderer.py
+-a----         10/4/2025   5:28 PM           1840 _wrap.py
+-a----         10/4/2025   5:28 PM            890 abc.py
+-a----         10/4/2025   5:28 PM          10368 align.py
+-a----         10/4/2025   5:28 PM           6906 ansi.py
+-a----         10/4/2025   5:28 PM           3264 bar.py
+-a----         10/4/2025   5:28 PM           9842 box.py
+-a----         10/4/2025   5:28 PM           4509 cells.py
+-a----         10/4/2025   5:28 PM          18224 color.py
+-a----         10/4/2025   5:28 PM           1054 color_triplet.py
+-a----         10/4/2025   5:28 PM           7131 columns.py
+-a----         10/4/2025   5:28 PM          99218 console.py
+-a----         10/4/2025   5:28 PM           1288 constrain.py
+-a----         10/4/2025   5:28 PM           5497 containers.py
+-a----         10/4/2025   5:28 PM           6630 control.py
+-a----         10/4/2025   5:28 PM           8082 default_styles.py
+-a----         10/4/2025   5:28 PM            972 diagnose.py
+-a----         10/4/2025   5:28 PM           2501 emoji.py
+-a----         10/4/2025   5:28 PM            642 errors.py
+-a----         10/4/2025   5:28 PM           1683 file_proxy.py
+-a----         10/4/2025   5:28 PM           2508 filesize.py
+-a----         10/4/2025   5:28 PM           9584 highlighter.py
+-a----         10/4/2025   5:28 PM           5032 json.py
+-a----         10/4/2025   5:28 PM           3252 jupyter.py
+-a----         10/4/2025   5:28 PM          14007 layout.py
+-a----         10/4/2025   5:28 PM          14273 live.py
+-a----         10/4/2025   5:28 PM           3667 live_render.py
+-a----         10/4/2025   5:28 PM          11903 logging.py
+-a----         10/4/2025   5:28 PM           8198 markup.py
+-a----         10/4/2025   5:28 PM           5305 measure.py
+-a----         10/4/2025   5:28 PM           4970 padding.py
+-a----         10/4/2025   5:28 PM            828 pager.py
+-a----         10/4/2025   5:28 PM           3396 palette.py
+-a----         10/4/2025   5:28 PM          10574 panel.py
+-a----         10/4/2025   5:28 PM          35852 pretty.py
+-a----         10/4/2025   5:28 PM          59706 progress.py
+-a----         10/4/2025   5:28 PM           8165 progress_bar.py
+-a----         10/4/2025   5:28 PM          11303 prompt.py
+-a----         10/4/2025   5:28 PM           1391 protocol.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM            166 region.py
+-a----         10/4/2025   5:28 PM           4431 repr.py
+-a----         10/4/2025   5:28 PM           4602 rule.py
+-a----         10/4/2025   5:28 PM           2843 scope.py
+-a----         10/4/2025   5:28 PM           1591 screen.py
+-a----         10/4/2025   5:28 PM          24247 segment.py
+-a----         10/4/2025   5:28 PM           4339 spinner.py
+-a----         10/4/2025   5:28 PM           4425 status.py
+-a----         10/4/2025   5:28 PM          27073 style.py
+-a----         10/4/2025   5:28 PM           1258 styled.py
+-a----         10/4/2025   5:28 PM          35173 syntax.py
+-a----         10/4/2025   5:28 PM          39684 table.py
+-a----         10/4/2025   5:28 PM           3370 terminal_theme.py
+-a----         10/4/2025   5:28 PM          45525 text.py
+-a----         10/4/2025   5:28 PM           3777 theme.py
+-a----         10/4/2025   5:28 PM            102 themes.py
+-a----         10/4/2025   5:28 PM          29604 traceback.py
+-a----         10/4/2025   5:28 PM           9169 tree.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\tenacity
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          20493 __init__.py
+-a----         10/4/2025   5:28 PM           3551 _asyncio.py
+-a----         10/4/2025   5:28 PM           2179 _utils.py
+-a----         10/4/2025   5:28 PM           1682 after.py
+-a----         10/4/2025   5:28 PM           1562 before.py
+-a----         10/4/2025   5:28 PM           2372 before_sleep.py
+-a----         10/4/2025   5:28 PM           1383 nap.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           8746 retry.py
+-a----         10/4/2025   5:28 PM           3086 stop.py
+-a----         10/4/2025   5:28 PM           2142 tornadoweb.py
+-a----         10/4/2025   5:28 PM           8024 wait.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\tomli
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            396 __init__.py
+-a----         10/4/2025   5:28 PM          22633 _parser.py
+-a----         10/4/2025   5:28 PM           2943 _re.py
+-a----         10/4/2025   5:28 PM            254 _types.py
+-a----         10/4/2025   5:28 PM             26 py.typed
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\truststore
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            403 __init__.py
+-a----         10/4/2025   5:28 PM           9893 _api.py
+-a----         10/4/2025   5:28 PM          17694 _macos.py
+-a----         10/4/2025   5:28 PM           2324 _openssl.py
+-a----         10/4/2025   5:28 PM           1130 _ssl_constants.py
+-a----         10/4/2025   5:28 PM          17468 _windows.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                contrib
+d-----         10/4/2025   5:28 PM                packages
+d-----         10/4/2025   5:28 PM                util
+-a----         10/4/2025   5:28 PM           3333 __init__.py
+-a----         10/4/2025   5:28 PM          10811 _collections.py
+-a----         10/4/2025   5:28 PM             64 _version.py
+-a----         10/4/2025   5:28 PM          20300 connection.py
+-a----         10/4/2025   5:28 PM          39990 connectionpool.py
+-a----         10/4/2025   5:28 PM           8217 exceptions.py
+-a----         10/4/2025   5:28 PM           8579 fields.py
+-a----         10/4/2025   5:28 PM           2440 filepost.py
+-a----         10/4/2025   5:28 PM          19752 poolmanager.py
+-a----         10/4/2025   5:28 PM           6691 request.py
+-a----         10/4/2025   5:28 PM          30641 response.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\contrib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                _securetransport
+-a----         10/4/2025   5:28 PM              0 __init__.py
+-a----         10/4/2025   5:28 PM            957 _appengine_environ.py
+-a----         10/4/2025   5:28 PM          11036 appengine.py
+-a----         10/4/2025   5:28 PM           4528 ntlmpool.py
+-a----         10/4/2025   5:28 PM          17081 pyopenssl.py
+-a----         10/4/2025   5:28 PM          34448 securetransport.py
+-a----         10/4/2025   5:28 PM           7097 socks.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\contrib\_securetransport
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM              0 __init__.py
+-a----         10/4/2025   5:28 PM          17632 bindings.py
+-a----         10/4/2025   5:28 PM          13922 low_level.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\packages
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                backports
+-a----         10/4/2025   5:28 PM              0 __init__.py
+-a----         10/4/2025   5:28 PM          34665 six.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\packages\backports
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM              0 __init__.py
+-a----         10/4/2025   5:28 PM           1417 makefile.py
+-a----         10/4/2025   5:28 PM           5343 weakref_finalize.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\util
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1155 __init__.py
+-a----         10/4/2025   5:28 PM           4901 connection.py
+-a----         10/4/2025   5:28 PM           1605 proxy.py
+-a----         10/4/2025   5:28 PM            498 queue.py
+-a----         10/4/2025   5:28 PM           3997 request.py
+-a----         10/4/2025   5:28 PM           3510 response.py
+-a----         10/4/2025   5:28 PM          22013 retry.py
+-a----         10/4/2025   5:28 PM          17177 ssl_.py
+-a----         10/4/2025   5:28 PM           5758 ssl_match_hostname.py
+-a----         10/4/2025   5:28 PM           6895 ssltransport.py
+-a----         10/4/2025   5:28 PM          10168 timeout.py
+-a----         10/4/2025   5:28 PM          14296 url.py
+-a----         10/4/2025   5:28 PM           5403 wait.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\_vendor\webencodings
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10579 __init__.py
+-a----         10/4/2025   5:28 PM           8979 labels.py
+-a----         10/4/2025   5:28 PM           1305 mklabels.py
+-a----         10/4/2025   5:28 PM           6563 tests.py
+-a----         10/4/2025   5:28 PM           4307 x_user_defined.py
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            763 __init__.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            882 __main__.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2501 __pip-runner__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Lib\site-packages\pip-24.0.dist-info
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10388 AUTHORS.txt
+-a----         10/4/2025   5:28 PM           1093 LICENSE.txt
+-a----         10/4/2025   5:28 PM           3581 METADATA
+-a----         10/4/2025   5:28 PM             92 WHEEL
+-a----         10/4/2025   5:28 PM            125 entry_points.txt
+-a----         10/4/2025   5:28 PM              4 top_level.txt
+-a----         10/4/2025   5:28 PM          47152 RECORD
+
+
+    Directory: D:\Sherin\Sherin_Model\Core\.venv\Scripts
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   8:28 PM         263448 pythonw.exe
+-a----         10/4/2025   8:28 PM         274712 python.exe
+-a----         10/4/2025   8:28 PM           1771 activate
+-a----         10/4/2025   8:28 PM          26199 Activate.ps1
+-a----         10/4/2025   8:28 PM           1004 activate.bat
+-a----         10/4/2025   8:28 PM            393 deactivate.bat
+
+
+    Directory: D:\Sherin\Sherin_Model\DataGraph
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   8:27 PM                history
+d-----         10/4/2025   8:27 PM                math
+d-----         10/4/2025   8:27 PM                physics
+d-----         10/4/2025   8:27 PM                code
+d-----         10/4/2025   8:27 PM                media
+d-----         10/4/2025   8:27 PM                other
+
+
+    Directory: D:\Sherin\Sherin_Model\Logs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   8:27 PM                events
+d-----         10/4/2025   8:27 PM                errors
+d-----         10/4/2025   8:27 PM                audit
+
+
+    Directory: D:\Sherin\Sherin_Model\Logs\events
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/5/2025   4:48 PM            226 run.log
+-a----         10/5/2025   5:03 PM          78155 phase1_heartbeat.log
+
+
+    Directory: D:\Sherin\Sherin_Model\.git
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/5/2025   9:08 AM                hooks
+d-----         10/5/2025   9:08 AM                info
+d-----         10/5/2025   9:08 AM                refs
+d-----         10/5/2025   9:08 AM                objects
+d-----         10/5/2025   9:17 AM                logs
+-a----         10/5/2025   9:08 AM             73 description
+-a----         10/5/2025   9:17 AM             28 HEAD
+-a----         10/5/2025   9:20 AM             48 COMMIT_EDITMSG
+-a----         10/5/2025   9:20 AM            233 config
+-a----         10/5/2025   9:20 AM           1915 index
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\hooks
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/5/2025   9:08 AM            478 applypatch-msg.sample
+-a----         10/5/2025   9:08 AM            896 commit-msg.sample
+-a----         10/5/2025   9:08 AM           4726 fsmonitor-watchman.sample
+-a----         10/5/2025   9:08 AM            189 post-update.sample
+-a----         10/5/2025   9:08 AM            424 pre-applypatch.sample
+-a----         10/5/2025   9:08 AM           1649 pre-commit.sample
+-a----         10/5/2025   9:08 AM            416 pre-merge-commit.sample
+-a----         10/5/2025   9:08 AM           1374 pre-push.sample
+-a----         10/5/2025   9:08 AM           4898 pre-rebase.sample
+-a----         10/5/2025   9:08 AM            544 pre-receive.sample
+-a----         10/5/2025   9:08 AM           1492 prepare-commit-msg.sample
+-a----         10/5/2025   9:08 AM           2783 push-to-checkout.sample
+-a----         10/5/2025   9:08 AM           2308 sendemail-validate.sample
+-a----         10/5/2025   9:08 AM           3650 update.sample
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\info
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/5/2025   9:08 AM            240 exclude
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\refs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/5/2025   9:08 AM                heads
+d-----         10/5/2025   9:08 AM                tags
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\refs\heads
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/5/2025   9:20 AM             41 move-to-ssd
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/5/2025   9:08 AM                pack
+d-----         10/5/2025   9:08 AM                info
+d-----         10/5/2025   9:13 AM                22
+d-----         10/5/2025   9:13 AM                e0
+d-----         10/5/2025   9:13 AM                99
+d-----         10/5/2025   9:13 AM                50
+d-----         10/5/2025   9:13 AM                8a
+d-----         10/5/2025   9:13 AM                c1
+d-----         10/5/2025   9:13 AM                00
+d-----         10/5/2025   9:13 AM                a2
+d-----         10/5/2025   9:13 AM                db
+d-----         10/5/2025   9:13 AM                c3
+d-----         10/5/2025   9:13 AM                d7
+d-----         10/5/2025   9:13 AM                fb
+d-----         10/5/2025   9:13 AM                18
+d-----         10/5/2025   9:13 AM                90
+d-----         10/5/2025   9:13 AM                de
+d-----         10/5/2025   9:13 AM                9c
+d-----         10/5/2025   9:13 AM                b0
+d-----         10/5/2025   9:13 AM                b7
+d-----         10/5/2025   9:13 AM                97
+d-----         10/5/2025   9:13 AM                5d
+d-----         10/5/2025   9:14 AM                94
+d-----         10/5/2025   9:17 AM                4d
+d-----         10/5/2025   9:17 AM                1a
+d-----         10/5/2025   9:20 AM                0c
+d-----         10/5/2025   9:20 AM                10
+d-----         10/5/2025   9:20 AM                70
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\22
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM             49 344983b2533741dc186af597e61b7dacfc7b9c
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\e0
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM             19 2abfc9b0e17c18f0c365f044cc760d3b961f4a
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\99
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM             67 93c1ceafdb3f001edff984620e66c6325394ef
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\50
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM            447 362f7ecf28556e7c3bb3f75ca5a1a0550d14f4
+-ar---         10/5/2025   9:13 AM           1266 3ad5cefc64911ceca6806b1e07552060344136
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\8a
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM            422 ad4ee875443f34b879ede012e8fad04e03d6c7
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\c1
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM           4292 78468e758eb1e22ce08a68619a572b262bb72c
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\00
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:13 AM            386 807a55802cdb5ed951c6bb5c24674db933bf19
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\a2
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            501 260d5c6b2a9643ee6cdd5f2e3b161c8499a309
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\db
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            428 676a5b7673cf0e3e606492f93a5c9da5290d19
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\c3
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            420 b11ae8c8cc7ca6df40aa63d602cda005c10b68
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\d7
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            432 e28e653137bd539e6b5b112a1734585c105743
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\fb
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM           1443 54d38de83a753c211a3a4b4b0f8d03efb7be45
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\18
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            157 1989652ed8b7789df64e8c952871c5bc02f036
+-ar---         10/5/2025   9:17 AM            156 35dbf4b45da7b021a343245ab8676c7552de89
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\90
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM           1066 2a34f395977463f69770a51fdf84c39fc6e50c
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\de
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM             98 f63a31f53c9feb425610acc231ad0a259b0423
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\9c
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            446 241798082f56287a03812750a4d5402e3d9ad0
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\b0
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            159 86c5e9ea28ecfc86428d6986592ed1645a99fe
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\b7
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            151 37105f21c25c5048feeeb4a1587c86a6d36665
+-ar---         10/5/2025   9:14 AM            435 22631ddcd1812df592516d4d401fd5240f02a2
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\97
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM             88 5295d11c53661c5ac505ac78ce48f8bf407470
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\5d
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            175 ead38c8bea29639b35e4d3eaa9178c889ca0a6
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\94
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:14 AM            114 4335842472679fc6d9e1a0ccc0a393c2bb47d6
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\4d
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:17 AM            114 f0d604300e7a720655e3c458278b76b5616e52
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\1a
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:17 AM            156 f07020d83739b92337099668a41be288a03a5c
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\0c
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:20 AM             57 55e3c647f7df8404993189b00ccd182d059117
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\10
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:20 AM            114 9b7722f6745c47c3d868b5fdd23951fe8405ca
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\objects\70
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-ar---         10/5/2025   9:20 AM            201 cf30f1c7c52bbe7a1325ea5563cfa76b9acd86
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\logs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/5/2025   9:17 AM                refs
+-a----         10/5/2025   9:20 AM            389 HEAD
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\logs\refs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/5/2025   9:17 AM                heads
+
+
+    Directory: D:\Sherin\Sherin_Model\.git\logs\refs\heads
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/5/2025   9:20 AM            389 move-to-ssd
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/3/2025   3:36 PM                Agents
+d-----         10/3/2025   4:06 PM                Core
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Agents
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/3/2025   3:37 PM             94 stefani.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   1:37 PM                .venv
+d-----         10/4/2025  10:10 AM                __pycache__
+-a----         10/4/2025  10:25 AM            853 app.py
+-a----         10/4/2025  10:24 AM            813 bots.py
+-a----         10/4/2025   1:35 PM            971 builder.py
+-ar---         10/4/2025   1:36 PM           2539 chat.htm
+-a----         10/4/2025   1:47 PM           7014 llm.py
+-a----         10/4/2025   5:27 PM           2699 master.py
+-a----         10/2/2025   9:26 AM            711 README.txt
+-a----         10/4/2025  10:44 AM             94 requirements.txt
+-a----         10/4/2025   1:11 PM            365 router.py
+-a----         10/2/2025   9:26 AM            199 run_backend.bat
+-a----         10/2/2025   9:26 AM            180 run_backend.sh
+-a----         10/4/2025   1:27 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   1:34 PM                Include
+d-----         10/4/2025   1:37 PM                Lib
+d-----         10/4/2025   5:26 PM                Scripts
+-a----         10/4/2025  10:08 AM             71 .gitignore
+-a----         10/4/2025   5:26 PM            318 pyvenv.cfg
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   1:37 PM                site-packages
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                pip
+d-----         10/4/2025   5:28 PM                pip-24.0.dist-info
+d-----         10/4/2025   5:26 PM                pkg_resources
+d-----         10/4/2025   5:27 PM                setuptools
+d-----         10/4/2025   5:27 PM                setuptools-65.5.0.dist-info
+d-----         10/4/2025   5:26 PM                _distutils_hack
+-a----         10/4/2025   5:26 PM            151 distutils-precedence.pth
+-a----         10/2/2025   6:39 PM         160429 typing_extensions.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                _internal
+d-----         10/4/2025   5:28 PM                _vendor
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:28 PM            286 py.typed
+-a----         10/4/2025   5:28 PM            355 __init__.py
+-a----         10/4/2025   5:28 PM            854 __main__.py
+-a----         10/4/2025   5:28 PM           1444 __pip-runner__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                cli
+d-----         10/4/2025   5:28 PM                commands
+d-----         10/4/2025   5:28 PM                distributions
+d-----         10/4/2025   5:28 PM                index
+d-----         10/4/2025   5:28 PM                locations
+d-----         10/4/2025   5:28 PM                metadata
+d-----         10/4/2025   5:28 PM                models
+d-----         10/4/2025   5:28 PM                network
+d-----         10/4/2025   5:28 PM                operations
+d-----         10/4/2025   5:28 PM                req
+d-----         10/4/2025   5:28 PM                resolution
+d-----         10/4/2025   5:28 PM                utils
+d-----         10/4/2025   5:28 PM                vcs
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:28 PM          10243 build_env.py
+-a----         10/4/2025   5:28 PM          10370 cache.py
+-a----         10/4/2025   5:28 PM          14006 configuration.py
+-a----         10/4/2025   5:28 PM          23634 exceptions.py
+-a----         10/4/2025   5:28 PM            340 main.py
+-a----         10/4/2025   5:28 PM           7152 pyproject.py
+-a----         10/4/2025   5:28 PM           8378 self_outdated_check.py
+-a----         10/4/2025   5:28 PM          11801 wheel_builder.py
+-a----         10/4/2025   5:28 PM            515 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\cli
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:29 PM                __pycache__
+-a----         10/4/2025   5:28 PM           6690 autocompletion.py
+-a----         10/4/2025   5:28 PM           8733 base_command.py
+-a----         10/4/2025   5:28 PM          30064 cmdoptions.py
+-a----         10/4/2025   5:28 PM            774 command_context.py
+-a----         10/4/2025   5:28 PM           2816 main.py
+-a----         10/4/2025   5:28 PM           4338 main_parser.py
+-a----         10/4/2025   5:28 PM          10781 parser.py
+-a----         10/4/2025   5:28 PM           1968 progress_bars.py
+-a----         10/4/2025   5:28 PM          18369 req_command.py
+-a----         10/4/2025   5:28 PM           5118 spinners.py
+-a----         10/4/2025   5:28 PM            116 status_codes.py
+-a----         10/4/2025   5:28 PM            132 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\cli\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:29 PM          10238 autocompletion.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          11857 base_command.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          33763 cmdoptions.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           2105 command_context.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           2575 main.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           5519 main_parser.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          16944 parser.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           3167 progress_bars.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          20322 req_command.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           8832 spinners.cpython-311.pyc
+-a----         10/4/2025   5:29 PM            371 status_codes.cpython-311.pyc
+-a----         10/4/2025   5:29 PM            283 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\commands
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:29 PM                __pycache__
+-a----         10/4/2025   5:28 PM           7944 cache.py
+-a----         10/4/2025   5:28 PM           1782 check.py
+-a----         10/4/2025   5:28 PM           4287 completion.py
+-a----         10/4/2025   5:28 PM           9766 configuration.py
+-a----         10/4/2025   5:28 PM           6777 debug.py
+-a----         10/4/2025   5:28 PM           5335 download.py
+-a----         10/4/2025   5:28 PM           3172 freeze.py
+-a----         10/4/2025   5:28 PM           1703 hash.py
+-a----         10/4/2025   5:28 PM           1132 help.py
+-a----         10/4/2025   5:28 PM           4775 index.py
+-a----         10/4/2025   5:28 PM           3188 inspect.py
+-a----         10/4/2025   5:28 PM          28782 install.py
+-a----         10/4/2025   5:28 PM          12450 list.py
+-a----         10/4/2025   5:28 PM           5697 search.py
+-a----         10/4/2025   5:28 PM           6419 show.py
+-a----         10/4/2025   5:28 PM           3886 uninstall.py
+-a----         10/4/2025   5:28 PM           6476 wheel.py
+-a----         10/4/2025   5:28 PM           3882 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\commands\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:29 PM          10871 cache.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           2406 check.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           5621 completion.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          14849 configuration.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          12194 debug.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           7940 download.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           4656 freeze.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           3353 hash.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           1965 help.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           7719 index.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           4441 inspect.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          31141 install.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          17245 list.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           8947 search.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          11290 show.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           5141 uninstall.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           9397 wheel.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           4451 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\distributions
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:29 PM                __pycache__
+-a----         10/4/2025   5:28 PM           1743 base.py
+-a----         10/4/2025   5:28 PM            842 installed.py
+-a----         10/4/2025   5:28 PM           6709 sdist.py
+-a----         10/4/2025   5:28 PM           1277 wheel.py
+-a----         10/4/2025   5:28 PM            858 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\distributions\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:29 PM           3125 base.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           1842 installed.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           9365 sdist.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           2433 wheel.cpython-311.pyc
+-a----         10/4/2025   5:29 PM           1033 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\index
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:29 PM                __pycache__
+-a----         10/4/2025   5:28 PM          16590 collector.py
+-a----         10/4/2025   5:28 PM          37843 package_finder.py
+-a----         10/4/2025   5:28 PM           8688 sources.py
+-a----         10/4/2025   5:28 PM             30 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\index\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:29 PM          24582 collector.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          44146 package_finder.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          13953 sources.cpython-311.pyc
+-a----         10/4/2025   5:29 PM            237 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\locations
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           2556 base.py
+-a----         10/4/2025   5:28 PM           6009 _distutils.py
+-a----         10/4/2025   5:28 PM           7680 _sysconfig.py
+-a----         10/4/2025   5:28 PM          15365 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\metadata
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                importlib
+-a----         10/4/2025   5:28 PM          25907 base.py
+-a----         10/4/2025   5:28 PM          10035 pkg_resources.py
+-a----         10/4/2025   5:28 PM           2627 _json.py
+-a----         10/4/2025   5:28 PM           4339 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\metadata\importlib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1882 _compat.py
+-a----         10/4/2025   5:28 PM           8297 _dists.py
+-a----         10/4/2025   5:28 PM           7456 _envs.py
+-a----         10/4/2025   5:28 PM            135 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\models
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            931 candidate.py
+-a----         10/4/2025   5:28 PM           6889 direct_url.py
+-a----         10/4/2025   5:28 PM           2486 format_control.py
+-a----         10/4/2025   5:28 PM           1030 index.py
+-a----         10/4/2025   5:28 PM           2818 installation_report.py
+-a----         10/4/2025   5:28 PM          20777 link.py
+-a----         10/4/2025   5:28 PM            738 scheme.py
+-a----         10/4/2025   5:28 PM           4643 search_scope.py
+-a----         10/4/2025   5:28 PM           1907 selection_prefs.py
+-a----         10/4/2025   5:28 PM           4272 target_python.py
+-a----         10/4/2025   5:28 PM           3600 wheel.py
+-a----         10/4/2025   5:28 PM             63 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\network
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          20541 auth.py
+-a----         10/4/2025   5:28 PM           3935 cache.py
+-a----         10/4/2025   5:28 PM           6086 download.py
+-a----         10/4/2025   5:28 PM           7638 lazy_wheel.py
+-a----         10/4/2025   5:28 PM          18698 session.py
+-a----         10/4/2025   5:28 PM           4073 utils.py
+-a----         10/4/2025   5:28 PM           1838 xmlrpc.py
+-a----         10/4/2025   5:28 PM             50 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\operations
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                build
+d-----         10/4/2025   5:28 PM                install
+-a----         10/4/2025   5:28 PM           6806 check.py
+-a----         10/4/2025   5:28 PM           9816 freeze.py
+-a----         10/4/2025   5:28 PM          28128 prepare.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\operations\build
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           4832 build_tracker.py
+-a----         10/4/2025   5:28 PM           1422 metadata.py
+-a----         10/4/2025   5:28 PM           1474 metadata_editable.py
+-a----         10/4/2025   5:28 PM           2198 metadata_legacy.py
+-a----         10/4/2025   5:28 PM           1075 wheel.py
+-a----         10/4/2025   5:28 PM           1417 wheel_editable.py
+-a----         10/4/2025   5:28 PM           3064 wheel_legacy.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\operations\install
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1282 editable_legacy.py
+-a----         10/4/2025   5:28 PM          27311 wheel.py
+-a----         10/4/2025   5:28 PM             51 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\req
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          19018 constructors.py
+-a----         10/4/2025   5:28 PM          17790 req_file.py
+-a----         10/4/2025   5:28 PM          35460 req_install.py
+-a----         10/4/2025   5:28 PM           4704 req_set.py
+-a----         10/4/2025   5:28 PM          24551 req_uninstall.py
+-a----         10/4/2025   5:28 PM           2738 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\resolution
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                legacy
+d-----         10/4/2025   5:28 PM                resolvelib
+-a----         10/4/2025   5:28 PM            583 base.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\resolution\legacy
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          24025 resolver.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\resolution\resolvelib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           5173 base.py
+-a----         10/4/2025   5:28 PM          21052 candidates.py
+-a----         10/4/2025   5:28 PM          32292 factory.py
+-a----         10/4/2025   5:28 PM           5705 found_candidates.py
+-a----         10/4/2025   5:28 PM           9824 provider.py
+-a----         10/4/2025   5:28 PM           3100 reporter.py
+-a----         10/4/2025   5:28 PM           5696 requirements.py
+-a----         10/4/2025   5:28 PM          12592 resolver.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\utils
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1665 appdirs.py
+-a----         10/4/2025   5:28 PM           1884 compat.py
+-a----         10/4/2025   5:28 PM           5377 compatibility_tags.py
+-a----         10/4/2025   5:28 PM            242 datetime.py
+-a----         10/4/2025   5:28 PM           3627 deprecation.py
+-a----         10/4/2025   5:28 PM           3206 direct_url_helpers.py
+-a----         10/4/2025   5:28 PM           2463 egg_link.py
+-a----         10/4/2025   5:28 PM           1169 encoding.py
+-a----         10/4/2025   5:28 PM           3064 entrypoints.py
+-a----         10/4/2025   5:28 PM           5122 filesystem.py
+-a----         10/4/2025   5:28 PM            716 filetypes.py
+-a----         10/4/2025   5:28 PM           3113 glibc.py
+-a----         10/4/2025   5:28 PM           5118 hashes.py
+-a----         10/4/2025   5:28 PM          11603 logging.py
+-a----         10/4/2025   5:28 PM          23623 misc.py
+-a----         10/4/2025   5:28 PM           1193 models.py
+-a----         10/4/2025   5:28 PM           2108 packaging.py
+-a----         10/4/2025   5:28 PM           4435 setuptools_build.py
+-a----         10/4/2025   5:28 PM           9207 subprocess.py
+-a----         10/4/2025   5:28 PM           9312 temp_dir.py
+-a----         10/4/2025   5:28 PM           8821 unpacking.py
+-a----         10/4/2025   5:28 PM           1759 urls.py
+-a----         10/4/2025   5:28 PM           3456 virtualenv.py
+-a----         10/4/2025   5:28 PM           4499 wheel.py
+-a----         10/4/2025   5:28 PM           3351 _jaraco_text.py
+-a----         10/4/2025   5:28 PM           1015 _log.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\vcs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3519 bazaar.py
+-a----         10/4/2025   5:28 PM          18121 git.py
+-a----         10/4/2025   5:28 PM           5249 mercurial.py
+-a----         10/4/2025   5:28 PM          11729 subversion.py
+-a----         10/4/2025   5:28 PM          22787 versioncontrol.py
+-a----         10/4/2025   5:28 PM            596 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_internal\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          16068 build_env.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          14383 cache.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          19774 configuration.cpython-311.pyc
+-a----         10/4/2025   5:29 PM          37438 exceptions.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            879 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                cachecontrol
+d-----         10/4/2025   5:28 PM                certifi
+d-----         10/4/2025   5:28 PM                chardet
+d-----         10/4/2025   5:28 PM                colorama
+d-----         10/4/2025   5:28 PM                distlib
+d-----         10/4/2025   5:28 PM                distro
+d-----         10/4/2025   5:28 PM                idna
+d-----         10/4/2025   5:28 PM                msgpack
+d-----         10/4/2025   5:28 PM                packaging
+d-----         10/4/2025   5:28 PM                pkg_resources
+d-----         10/4/2025   5:28 PM                platformdirs
+d-----         10/4/2025   5:28 PM                pygments
+d-----         10/4/2025   5:28 PM                pyparsing
+d-----         10/4/2025   5:28 PM                pyproject_hooks
+d-----         10/4/2025   5:28 PM                requests
+d-----         10/4/2025   5:28 PM                resolvelib
+d-----         10/4/2025   5:28 PM                rich
+d-----         10/4/2025   5:28 PM                tenacity
+d-----         10/4/2025   5:28 PM                tomli
+d-----         10/4/2025   5:28 PM                truststore
+d-----         10/4/2025   5:28 PM                urllib3
+d-----         10/4/2025   5:28 PM                webencodings
+-a----         10/4/2025   5:28 PM          34549 six.py
+-a----         10/4/2025   5:28 PM         111130 typing_extensions.py
+-a----         10/4/2025   5:28 PM            493 vendor.txt
+-a----         10/4/2025   5:28 PM           4993 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\cachecontrol
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                caches
+-a----         10/4/2025   5:28 PM           6392 adapter.py
+-a----         10/4/2025   5:28 PM           1952 cache.py
+-a----         10/4/2025   5:28 PM          18384 controller.py
+-a----         10/4/2025   5:28 PM           4292 filewrapper.py
+-a----         10/4/2025   5:28 PM           4828 heuristics.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           7173 serialize.py
+-a----         10/4/2025   5:28 PM           1417 wrapper.py
+-a----         10/4/2025   5:28 PM           1737 _cmd.py
+-a----         10/4/2025   5:28 PM            676 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\cachecontrol\caches
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           5352 file_cache.py
+-a----         10/4/2025   5:28 PM           1386 redis_cache.py
+-a----         10/4/2025   5:28 PM            303 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\certifi
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM         281617 cacert.pem
+-a----         10/4/2025   5:28 PM           4279 core.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM             94 __init__.py
+-a----         10/4/2025   5:28 PM            255 __main__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\chardet
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                cli
+d-----         10/4/2025   5:28 PM                metadata
+-a----         10/4/2025   5:28 PM          31274 big5freq.py
+-a----         10/4/2025   5:28 PM           1763 big5prober.py
+-a----         10/4/2025   5:28 PM          10032 chardistribution.py
+-a----         10/4/2025   5:28 PM           3915 charsetgroupprober.py
+-a----         10/4/2025   5:28 PM           5420 charsetprober.py
+-a----         10/4/2025   5:28 PM           3732 codingstatemachine.py
+-a----         10/4/2025   5:28 PM            542 codingstatemachinedict.py
+-a----         10/4/2025   5:28 PM           1860 cp949prober.py
+-a----         10/4/2025   5:28 PM           1683 enums.py
+-a----         10/4/2025   5:28 PM           4006 escprober.py
+-a----         10/4/2025   5:28 PM          12176 escsm.py
+-a----         10/4/2025   5:28 PM           3934 eucjpprober.py
+-a----         10/4/2025   5:28 PM          13566 euckrfreq.py
+-a----         10/4/2025   5:28 PM           1753 euckrprober.py
+-a----         10/4/2025   5:28 PM          36913 euctwfreq.py
+-a----         10/4/2025   5:28 PM           1753 euctwprober.py
+-a----         10/4/2025   5:28 PM          20735 gb2312freq.py
+-a----         10/4/2025   5:28 PM           1759 gb2312prober.py
+-a----         10/4/2025   5:28 PM          14537 hebrewprober.py
+-a----         10/4/2025   5:28 PM          25796 jisfreq.py
+-a----         10/4/2025   5:28 PM          42498 johabfreq.py
+-a----         10/4/2025   5:28 PM           1752 johabprober.py
+-a----         10/4/2025   5:28 PM          27055 jpcntx.py
+-a----         10/4/2025   5:28 PM         104562 langbulgarianmodel.py
+-a----         10/4/2025   5:28 PM          98484 langgreekmodel.py
+-a----         10/4/2025   5:28 PM          98196 langhebrewmodel.py
+-a----         10/4/2025   5:28 PM         101363 langhungarianmodel.py
+-a----         10/4/2025   5:28 PM         128035 langrussianmodel.py
+-a----         10/4/2025   5:28 PM         102774 langthaimodel.py
+-a----         10/4/2025   5:28 PM          95372 langturkishmodel.py
+-a----         10/4/2025   5:28 PM           5380 latin1prober.py
+-a----         10/4/2025   5:28 PM           6077 macromanprober.py
+-a----         10/4/2025   5:28 PM           3715 mbcharsetprober.py
+-a----         10/4/2025   5:28 PM           2131 mbcsgroupprober.py
+-a----         10/4/2025   5:28 PM          30391 mbcssm.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM            402 resultdict.py
+-a----         10/4/2025   5:28 PM           6400 sbcharsetprober.py
+-a----         10/4/2025   5:28 PM           4137 sbcsgroupprober.py
+-a----         10/4/2025   5:28 PM           4007 sjisprober.py
+-a----         10/4/2025   5:28 PM          14848 universaldetector.py
+-a----         10/4/2025   5:28 PM           8505 utf1632prober.py
+-a----         10/4/2025   5:28 PM           2812 utf8prober.py
+-a----         10/4/2025   5:28 PM            244 version.py
+-a----         10/4/2025   5:28 PM           4797 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\chardet\cli
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3242 chardetect.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\chardet\metadata
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          13560 languages.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\colorama
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                tests
+-a----         10/4/2025   5:28 PM           2522 ansi.py
+-a----         10/4/2025   5:28 PM          11128 ansitowin32.py
+-a----         10/4/2025   5:28 PM           3325 initialise.py
+-a----         10/4/2025   5:28 PM           6181 win32.py
+-a----         10/4/2025   5:28 PM           7134 winterm.py
+-a----         10/4/2025   5:28 PM            266 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\colorama\tests
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10678 ansitowin32_test.py
+-a----         10/4/2025   5:28 PM           2839 ansi_test.py
+-a----         10/4/2025   5:28 PM           6741 initialise_test.py
+-a----         10/4/2025   5:28 PM           1866 isatty_test.py
+-a----         10/4/2025   5:28 PM           1079 utils.py
+-a----         10/4/2025   5:28 PM           3709 winterm_test.py
+-a----         10/4/2025   5:28 PM             75 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\distlib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          41487 compat.py
+-a----         10/4/2025   5:28 PM          51965 database.py
+-a----         10/4/2025   5:28 PM          20797 index.py
+-a----         10/4/2025   5:28 PM          51767 locators.py
+-a----         10/4/2025   5:28 PM          14168 manifest.py
+-a----         10/4/2025   5:28 PM           5268 markers.py
+-a----         10/4/2025   5:28 PM          39693 metadata.py
+-a----         10/4/2025   5:28 PM          10820 resources.py
+-a----         10/4/2025   5:28 PM          18315 scripts.py
+-a----         10/4/2025   5:28 PM          97792 t32.exe
+-a----         10/4/2025   5:28 PM         182784 t64-arm.exe
+-a----         10/4/2025   5:28 PM         108032 t64.exe
+-a----         10/4/2025   5:28 PM          67530 util.py
+-a----         10/4/2025   5:28 PM          23747 version.py
+-a----         10/4/2025   5:28 PM          91648 w32.exe
+-a----         10/4/2025   5:28 PM         168448 w64-arm.exe
+-a----         10/4/2025   5:28 PM         101888 w64.exe
+-a----         10/4/2025   5:28 PM          43958 wheel.py
+-a----         10/4/2025   5:28 PM            625 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\distro
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          49330 distro.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM            981 __init__.py
+-a----         10/4/2025   5:28 PM             64 __main__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\idna
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3374 codec.py
+-a----         10/4/2025   5:28 PM            321 compat.py
+-a----         10/4/2025   5:28 PM          12950 core.py
+-a----         10/4/2025   5:28 PM          44375 idnadata.py
+-a----         10/4/2025   5:28 PM           1881 intranges.py
+-a----         10/4/2025   5:28 PM             21 package_data.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM         206539 uts46data.py
+-a----         10/4/2025   5:28 PM            849 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\msgpack
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1081 exceptions.py
+-a----         10/4/2025   5:28 PM           6079 ext.py
+-a----         10/4/2025   5:28 PM          34544 fallback.py
+-a----         10/4/2025   5:28 PM           1132 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\packaging
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           8487 markers.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           4676 requirements.py
+-a----         10/4/2025   5:28 PM          30110 specifiers.py
+-a----         10/4/2025   5:28 PM          15699 tags.py
+-a----         10/4/2025   5:28 PM           4200 utils.py
+-a----         10/4/2025   5:28 PM          14665 version.py
+-a----         10/4/2025   5:28 PM          11488 _manylinux.py
+-a----         10/4/2025   5:28 PM           4378 _musllinux.py
+-a----         10/4/2025   5:28 PM           1431 _structures.py
+-a----         10/4/2025   5:28 PM            661 __about__.py
+-a----         10/4/2025   5:28 PM            497 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pkg_resources
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM         109364 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\platformdirs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           7211 android.py
+-a----         10/4/2025   5:28 PM           7132 api.py
+-a----         10/4/2025   5:28 PM           3678 macos.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           8809 unix.py
+-a----         10/4/2025   5:28 PM            160 version.py
+-a----         10/4/2025   5:28 PM           9573 windows.py
+-a----         10/4/2025   5:28 PM          20155 __init__.py
+-a----         10/4/2025   5:28 PM           1476 __main__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pygments
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                filters
+d-----         10/4/2025   5:28 PM                formatters
+d-----         10/4/2025   5:28 PM                lexers
+d-----         10/4/2025   5:28 PM                styles
+-a----         10/4/2025   5:28 PM          23685 cmdline.py
+-a----         10/4/2025   5:28 PM           1697 console.py
+-a----         10/4/2025   5:28 PM           1938 filter.py
+-a----         10/4/2025   5:28 PM           4178 formatter.py
+-a----         10/4/2025   5:28 PM          34618 lexer.py
+-a----         10/4/2025   5:28 PM            986 modeline.py
+-a----         10/4/2025   5:28 PM           2591 plugin.py
+-a----         10/4/2025   5:28 PM           3072 regexopt.py
+-a----         10/4/2025   5:28 PM           3092 scanner.py
+-a----         10/4/2025   5:28 PM           6882 sphinxext.py
+-a----         10/4/2025   5:28 PM           6257 style.py
+-a----         10/4/2025   5:28 PM           6184 token.py
+-a----         10/4/2025   5:28 PM          63223 unistring.py
+-a----         10/4/2025   5:28 PM          10230 util.py
+-a----         10/4/2025   5:28 PM           2983 __init__.py
+-a----         10/4/2025   5:28 PM            353 __main__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pygments\filters
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          40386 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pygments\formatters
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3314 bbcode.py
+-a----         10/4/2025   5:28 PM           5094 groff.py
+-a----         10/4/2025   5:28 PM          35610 html.py
+-a----         10/4/2025   5:28 PM          21938 img.py
+-a----         10/4/2025   5:28 PM           4981 irc.py
+-a----         10/4/2025   5:28 PM          19351 latex.py
+-a----         10/4/2025   5:28 PM           5073 other.py
+-a----         10/4/2025   5:28 PM           2212 pangomarkup.py
+-a----         10/4/2025   5:28 PM           5014 rtf.py
+-a----         10/4/2025   5:28 PM           7335 svg.py
+-a----         10/4/2025   5:28 PM           4674 terminal.py
+-a----         10/4/2025   5:28 PM          11753 terminal256.py
+-a----         10/4/2025   5:28 PM           4176 _mapping.py
+-a----         10/4/2025   5:28 PM           5424 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pygments\lexers
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          53424 python.py
+-a----         10/4/2025   5:28 PM          72281 _mapping.py
+-a----         10/4/2025   5:28 PM          12130 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pygments\styles
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3700 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pyparsing
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                diagram
+-a----         10/4/2025   5:28 PM           6567 actions.py
+-a----         10/4/2025   5:28 PM          13387 common.py
+-a----         10/4/2025   5:28 PM         224445 core.py
+-a----         10/4/2025   5:28 PM           9523 exceptions.py
+-a----         10/4/2025   5:28 PM          38646 helpers.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM          26692 results.py
+-a----         10/4/2025   5:28 PM          13488 testing.py
+-a----         10/4/2025   5:28 PM          10646 unicode.py
+-a----         10/4/2025   5:28 PM           8670 util.py
+-a----         10/4/2025   5:28 PM           9116 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pyparsing\diagram
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          24215 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                _in_process
+-a----         10/4/2025   5:28 PM            138 _compat.py
+-a----         10/4/2025   5:28 PM          11920 _impl.py
+-a----         10/4/2025   5:28 PM            491 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\pyproject_hooks\_in_process
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10927 _in_process.py
+-a----         10/4/2025   5:28 PM            546 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\requests
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          19697 adapters.py
+-a----         10/4/2025   5:28 PM           6449 api.py
+-a----         10/4/2025   5:28 PM          10187 auth.py
+-a----         10/4/2025   5:28 PM            575 certs.py
+-a----         10/4/2025   5:28 PM           1286 compat.py
+-a----         10/4/2025   5:28 PM          18560 cookies.py
+-a----         10/4/2025   5:28 PM           3823 exceptions.py
+-a----         10/4/2025   5:28 PM           3879 help.py
+-a----         10/4/2025   5:28 PM            733 hooks.py
+-a----         10/4/2025   5:28 PM          35288 models.py
+-a----         10/4/2025   5:28 PM            695 packages.py
+-a----         10/4/2025   5:28 PM          30373 sessions.py
+-a----         10/4/2025   5:28 PM           4235 status_codes.py
+-a----         10/4/2025   5:28 PM           2912 structures.py
+-a----         10/4/2025   5:28 PM          33460 utils.py
+-a----         10/4/2025   5:28 PM           1495 _internal_utils.py
+-a----         10/4/2025   5:28 PM           5169 __init__.py
+-a----         10/4/2025   5:28 PM            435 __version__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\resolvelib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                compat
+-a----         10/4/2025   5:28 PM           5871 providers.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           1601 reporters.py
+-a----         10/4/2025   5:28 PM          20511 resolvers.py
+-a----         10/4/2025   5:28 PM           4963 structs.py
+-a----         10/4/2025   5:28 PM            537 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\resolvelib\compat
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            156 collections_abc.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\rich
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            890 abc.py
+-a----         10/4/2025   5:28 PM          10368 align.py
+-a----         10/4/2025   5:28 PM           6906 ansi.py
+-a----         10/4/2025   5:28 PM           3264 bar.py
+-a----         10/4/2025   5:28 PM           9842 box.py
+-a----         10/4/2025   5:28 PM           4509 cells.py
+-a----         10/4/2025   5:28 PM          18224 color.py
+-a----         10/4/2025   5:28 PM           1054 color_triplet.py
+-a----         10/4/2025   5:28 PM           7131 columns.py
+-a----         10/4/2025   5:28 PM          99218 console.py
+-a----         10/4/2025   5:28 PM           1288 constrain.py
+-a----         10/4/2025   5:28 PM           5497 containers.py
+-a----         10/4/2025   5:28 PM           6630 control.py
+-a----         10/4/2025   5:28 PM           8082 default_styles.py
+-a----         10/4/2025   5:28 PM            972 diagnose.py
+-a----         10/4/2025   5:28 PM           2501 emoji.py
+-a----         10/4/2025   5:28 PM            642 errors.py
+-a----         10/4/2025   5:28 PM           2508 filesize.py
+-a----         10/4/2025   5:28 PM           1683 file_proxy.py
+-a----         10/4/2025   5:28 PM           9584 highlighter.py
+-a----         10/4/2025   5:28 PM           5032 json.py
+-a----         10/4/2025   5:28 PM           3252 jupyter.py
+-a----         10/4/2025   5:28 PM          14007 layout.py
+-a----         10/4/2025   5:28 PM          14273 live.py
+-a----         10/4/2025   5:28 PM           3667 live_render.py
+-a----         10/4/2025   5:28 PM          11903 logging.py
+-a----         10/4/2025   5:28 PM           8198 markup.py
+-a----         10/4/2025   5:28 PM           5305 measure.py
+-a----         10/4/2025   5:28 PM           4970 padding.py
+-a----         10/4/2025   5:28 PM            828 pager.py
+-a----         10/4/2025   5:28 PM           3396 palette.py
+-a----         10/4/2025   5:28 PM          10574 panel.py
+-a----         10/4/2025   5:28 PM          35852 pretty.py
+-a----         10/4/2025   5:28 PM          59706 progress.py
+-a----         10/4/2025   5:28 PM           8165 progress_bar.py
+-a----         10/4/2025   5:28 PM          11303 prompt.py
+-a----         10/4/2025   5:28 PM           1391 protocol.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM            166 region.py
+-a----         10/4/2025   5:28 PM           4431 repr.py
+-a----         10/4/2025   5:28 PM           4602 rule.py
+-a----         10/4/2025   5:28 PM           2843 scope.py
+-a----         10/4/2025   5:28 PM           1591 screen.py
+-a----         10/4/2025   5:28 PM          24247 segment.py
+-a----         10/4/2025   5:28 PM           4339 spinner.py
+-a----         10/4/2025   5:28 PM           4425 status.py
+-a----         10/4/2025   5:28 PM          27073 style.py
+-a----         10/4/2025   5:28 PM           1258 styled.py
+-a----         10/4/2025   5:28 PM          35173 syntax.py
+-a----         10/4/2025   5:28 PM          39684 table.py
+-a----         10/4/2025   5:28 PM           3370 terminal_theme.py
+-a----         10/4/2025   5:28 PM          45525 text.py
+-a----         10/4/2025   5:28 PM           3777 theme.py
+-a----         10/4/2025   5:28 PM            102 themes.py
+-a----         10/4/2025   5:28 PM          29604 traceback.py
+-a----         10/4/2025   5:28 PM           9169 tree.py
+-a----         10/4/2025   5:28 PM          10096 _cell_widths.py
+-a----         10/4/2025   5:28 PM         140235 _emoji_codes.py
+-a----         10/4/2025   5:28 PM           1064 _emoji_replace.py
+-a----         10/4/2025   5:28 PM           2100 _export_format.py
+-a----         10/4/2025   5:28 PM            265 _extension.py
+-a----         10/4/2025   5:28 PM            799 _fileno.py
+-a----         10/4/2025   5:28 PM           9695 _inspect.py
+-a----         10/4/2025   5:28 PM           3225 _log_render.py
+-a----         10/4/2025   5:28 PM           1236 _loop.py
+-a----         10/4/2025   5:28 PM           1387 _null_file.py
+-a----         10/4/2025   5:28 PM           7063 _palettes.py
+-a----         10/4/2025   5:28 PM            423 _pick.py
+-a----         10/4/2025   5:28 PM           5472 _ratio.py
+-a----         10/4/2025   5:28 PM          19919 _spinners.py
+-a----         10/4/2025   5:28 PM            351 _stack.py
+-a----         10/4/2025   5:28 PM            417 _timer.py
+-a----         10/4/2025   5:28 PM          22820 _win32_console.py
+-a----         10/4/2025   5:28 PM           1926 _windows.py
+-a----         10/4/2025   5:28 PM           2783 _windows_renderer.py
+-a----         10/4/2025   5:28 PM           1840 _wrap.py
+-a----         10/4/2025   5:28 PM           6090 __init__.py
+-a----         10/4/2025   5:28 PM           8478 __main__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\tenacity
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1682 after.py
+-a----         10/4/2025   5:28 PM           1562 before.py
+-a----         10/4/2025   5:28 PM           2372 before_sleep.py
+-a----         10/4/2025   5:28 PM           1383 nap.py
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           8746 retry.py
+-a----         10/4/2025   5:28 PM           3086 stop.py
+-a----         10/4/2025   5:28 PM           2142 tornadoweb.py
+-a----         10/4/2025   5:28 PM           8024 wait.py
+-a----         10/4/2025   5:28 PM           3551 _asyncio.py
+-a----         10/4/2025   5:28 PM           2179 _utils.py
+-a----         10/4/2025   5:28 PM          20493 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\tomli
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM             26 py.typed
+-a----         10/4/2025   5:28 PM          22633 _parser.py
+-a----         10/4/2025   5:28 PM           2943 _re.py
+-a----         10/4/2025   5:28 PM            254 _types.py
+-a----         10/4/2025   5:28 PM            396 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\truststore
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM              0 py.typed
+-a----         10/4/2025   5:28 PM           9893 _api.py
+-a----         10/4/2025   5:28 PM          17694 _macos.py
+-a----         10/4/2025   5:28 PM           2324 _openssl.py
+-a----         10/4/2025   5:28 PM           1130 _ssl_constants.py
+-a----         10/4/2025   5:28 PM          17468 _windows.py
+-a----         10/4/2025   5:28 PM            403 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                contrib
+d-----         10/4/2025   5:28 PM                packages
+d-----         10/4/2025   5:28 PM                util
+-a----         10/4/2025   5:28 PM          20300 connection.py
+-a----         10/4/2025   5:28 PM          39990 connectionpool.py
+-a----         10/4/2025   5:28 PM           8217 exceptions.py
+-a----         10/4/2025   5:28 PM           8579 fields.py
+-a----         10/4/2025   5:28 PM           2440 filepost.py
+-a----         10/4/2025   5:28 PM          19752 poolmanager.py
+-a----         10/4/2025   5:28 PM           6691 request.py
+-a----         10/4/2025   5:28 PM          30641 response.py
+-a----         10/4/2025   5:28 PM          10811 _collections.py
+-a----         10/4/2025   5:28 PM             64 _version.py
+-a----         10/4/2025   5:28 PM           3333 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\contrib
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                _securetransport
+-a----         10/4/2025   5:28 PM          11036 appengine.py
+-a----         10/4/2025   5:28 PM           4528 ntlmpool.py
+-a----         10/4/2025   5:28 PM          17081 pyopenssl.py
+-a----         10/4/2025   5:28 PM          34448 securetransport.py
+-a----         10/4/2025   5:28 PM           7097 socks.py
+-a----         10/4/2025   5:28 PM            957 _appengine_environ.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\contrib\_
+    securetransport
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          17632 bindings.py
+-a----         10/4/2025   5:28 PM          13922 low_level.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\packages
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                backports
+-a----         10/4/2025   5:28 PM          34665 six.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\packages\backports
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           1417 makefile.py
+-a----         10/4/2025   5:28 PM           5343 weakref_finalize.py
+-a----         10/4/2025   5:28 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\urllib3\util
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           4901 connection.py
+-a----         10/4/2025   5:28 PM           1605 proxy.py
+-a----         10/4/2025   5:28 PM            498 queue.py
+-a----         10/4/2025   5:28 PM           3997 request.py
+-a----         10/4/2025   5:28 PM           3510 response.py
+-a----         10/4/2025   5:28 PM          22013 retry.py
+-a----         10/4/2025   5:28 PM           6895 ssltransport.py
+-a----         10/4/2025   5:28 PM          17177 ssl_.py
+-a----         10/4/2025   5:28 PM           5758 ssl_match_hostname.py
+-a----         10/4/2025   5:28 PM          10168 timeout.py
+-a----         10/4/2025   5:28 PM          14296 url.py
+-a----         10/4/2025   5:28 PM           5403 wait.py
+-a----         10/4/2025   5:28 PM           1155 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\_vendor\webencodings
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           8979 labels.py
+-a----         10/4/2025   5:28 PM           1305 mklabels.py
+-a----         10/4/2025   5:28 PM           6563 tests.py
+-a----         10/4/2025   5:28 PM           4307 x_user_defined.py
+-a----         10/4/2025   5:28 PM          10579 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM            763 __init__.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            882 __main__.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2501 __pip-runner__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pip-24.0.dist-info
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10388 AUTHORS.txt
+-a----         10/4/2025   5:28 PM            125 entry_points.txt
+-a----         10/4/2025   5:28 PM           1093 LICENSE.txt
+-a----         10/4/2025   5:28 PM           3581 METADATA
+-a----         10/4/2025   5:28 PM          47152 RECORD
+-a----         10/4/2025   5:28 PM              4 top_level.txt
+-a----         10/4/2025   5:28 PM             92 WHEEL
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                extern
+d-----         10/4/2025   5:26 PM                _vendor
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM         108568 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\extern
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           2426 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\extern\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           4313 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:26 PM                importlib_resources
+d-----         10/4/2025   5:26 PM                jaraco
+d-----         10/4/2025   5:26 PM                more_itertools
+d-----         10/4/2025   5:26 PM                packaging
+d-----         10/4/2025   5:26 PM                pyparsing
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM          24701 appdirs.py
+-a----         10/4/2025   5:26 PM           8425 zipp.py
+-a----         10/4/2025   5:26 PM              0 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\importl
+    ib_resources
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM           3886 abc.py
+-a----         10/4/2025   5:26 PM           3566 readers.py
+-a----         10/4/2025   5:26 PM           2836 simple.py
+-a----         10/4/2025   5:26 PM           4504 _adapters.py
+-a----         10/4/2025   5:26 PM           2741 _common.py
+-a----         10/4/2025   5:26 PM           2706 _compat.py
+-a----         10/4/2025   5:26 PM            884 _itertools.py
+-a----         10/4/2025   5:26 PM           3494 _legacy.py
+-a----         10/4/2025   5:26 PM            506 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\importl
+    ib_resources\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM           7489 abc.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           8363 readers.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           6385 simple.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          10745 _adapters.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           4272 _common.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           5557 _compat.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           1390 _itertools.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           6488 _legacy.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            828 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\jaraco
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:26 PM                text
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM           5420 context.py
+-a----         10/4/2025   5:26 PM          13515 functools.py
+-a----         10/4/2025   5:26 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\jaraco\text
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM          15526 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\jaraco\
+    text\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM          26604 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\jaraco\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM           9424 context.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          20287 functools.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            201 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\more_itertools
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM         132569 more.py
+-a----         10/4/2025   5:26 PM          18410 recipes.py
+-a----         10/4/2025   5:26 PM             83 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\more_it
+    ertools\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM         167956 more.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          26947 recipes.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            295 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\packaging
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM           8496 markers.py
+-a----         10/4/2025   5:26 PM           4706 requirements.py
+-a----         10/4/2025   5:26 PM          30110 specifiers.py
+-a----         10/4/2025   5:26 PM          15699 tags.py
+-a----         10/4/2025   5:26 PM           4200 utils.py
+-a----         10/4/2025   5:26 PM          14665 version.py
+-a----         10/4/2025   5:26 PM          11488 _manylinux.py
+-a----         10/4/2025   5:26 PM           4378 _musllinux.py
+-a----         10/4/2025   5:26 PM           1431 _structures.py
+-a----         10/4/2025   5:26 PM            661 __about__.py
+-a----         10/4/2025   5:26 PM            497 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\packagi
+    ng\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM          16537 markers.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           7652 requirements.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          34366 specifiers.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          21351 tags.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           6686 utils.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          21878 version.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          13232 _manylinux.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           8000 _musllinux.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           3688 _structures.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            645 __about__.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            566 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\pyparsing
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                diagram
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:27 PM           6426 actions.py
+-a----         10/4/2025   5:27 PM          12936 common.py
+-a----         10/4/2025   5:27 PM         213310 core.py
+-a----         10/4/2025   5:27 PM           9023 exceptions.py
+-a----         10/4/2025   5:27 PM          39129 helpers.py
+-a----         10/4/2025   5:27 PM          25341 results.py
+-a----         10/4/2025   5:27 PM          13402 testing.py
+-a----         10/4/2025   5:27 PM          10787 unicode.py
+-a----         10/4/2025   5:27 PM           6805 util.py
+-a----         10/4/2025   5:27 PM           9159 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\pyparsing\diagram
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:27 PM          23668 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\pyparsi
+    ng\diagram\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM          28002 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\pyparsi
+    ng\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM           8465 actions.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          14787 common.cpython-311.pyc
+-a----         10/4/2025   5:27 PM         277639 core.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          12929 exceptions.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          53630 helpers.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          36313 results.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          19509 testing.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          15367 unicode.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          14266 util.cpython-311.pyc
+-a----         10/4/2025   5:27 PM           8339 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\_vendor\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM          29442 appdirs.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          15987 zipp.cpython-311.pyc
+-a----         10/4/2025   5:27 PM            194 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\pkg_resources\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM         159566 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                command
+d-----         10/4/2025   5:27 PM                config
+d-----         10/4/2025   5:27 PM                extern
+d-----         10/4/2025   5:27 PM                _distutils
+d-----         10/4/2025   5:27 PM                _vendor
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           7346 archive_util.py
+-a----         10/4/2025   5:27 PM          19539 build_meta.py
+-a----         10/4/2025   5:27 PM          65536 cli-32.exe
+-a----         10/4/2025   5:27 PM          74752 cli-64.exe
+-a----         10/4/2025   5:27 PM         137216 cli-arm64.exe
+-a----         10/4/2025   5:27 PM          65536 cli.exe
+-a----         10/4/2025   5:27 PM           5499 depends.py
+-a----         10/4/2025   5:27 PM            949 dep_util.py
+-a----         10/4/2025   5:27 PM          20799 discovery.py
+-a----         10/4/2025   5:27 PM          45578 dist.py
+-a----         10/4/2025   5:27 PM           2464 errors.py
+-a----         10/4/2025   5:27 PM           5591 extension.py
+-a----         10/4/2025   5:27 PM           4873 glob.py
+-a----         10/4/2025   5:27 PM          65536 gui-32.exe
+-a----         10/4/2025   5:27 PM          75264 gui-64.exe
+-a----         10/4/2025   5:27 PM         137728 gui-arm64.exe
+-a----         10/4/2025   5:27 PM          65536 gui.exe
+-a----         10/4/2025   5:27 PM           3824 installer.py
+-a----         10/4/2025   5:27 PM            812 launch.py
+-a----         10/4/2025   5:27 PM           1210 logging.py
+-a----         10/4/2025   5:27 PM           4857 monkey.py
+-a----         10/4/2025   5:27 PM          47724 msvc.py
+-a----         10/4/2025   5:27 PM           3093 namespaces.py
+-a----         10/4/2025   5:27 PM          40020 package_index.py
+-a----         10/4/2025   5:27 PM            245 py34compat.py
+-a----         10/4/2025   5:27 PM          14348 sandbox.py
+-a----         10/4/2025   5:27 PM            218 script (dev).tmpl
+-a----         10/4/2025   5:27 PM            138 script.tmpl
+-a----         10/4/2025   5:27 PM            941 unicode_utils.py
+-a----         10/4/2025   5:27 PM            144 version.py
+-a----         10/4/2025   5:27 PM           8376 wheel.py
+-a----         10/4/2025   5:27 PM            718 windows_support.py
+-a----         10/4/2025   5:27 PM            218 _deprecation_warning.py
+-a----         10/4/2025   5:27 PM           1972 _entry_points.py
+-a----         10/4/2025   5:27 PM           2392 _imp.py
+-a----         10/4/2025   5:27 PM           1311 _importlib.py
+-a----         10/4/2025   5:27 PM            675 _itertools.py
+-a----         10/4/2025   5:27 PM            749 _path.py
+-a----         10/4/2025   5:27 PM            501 _reqs.py
+-a----         10/4/2025   5:27 PM           8429 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\command
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           2381 alias.py
+-a----         10/4/2025   5:27 PM          16623 bdist_egg.py
+-a----         10/4/2025   5:27 PM           1182 bdist_rpm.py
+-a----         10/4/2025   5:27 PM           6595 build.py
+-a----         10/4/2025   5:27 PM           4415 build_clib.py
+-a----         10/4/2025   5:27 PM          15821 build_ext.py
+-a----         10/4/2025   5:27 PM          14115 build_py.py
+-a----         10/4/2025   5:27 PM           7012 develop.py
+-a----         10/4/2025   5:27 PM           4800 dist_info.py
+-a----         10/4/2025   5:27 PM          85662 easy_install.py
+-a----         10/4/2025   5:27 PM          31188 editable_wheel.py
+-a----         10/4/2025   5:27 PM          26795 egg_info.py
+-a----         10/4/2025   5:27 PM           5163 install.py
+-a----         10/4/2025   5:27 PM           2226 install_egg_info.py
+-a----         10/4/2025   5:27 PM           3875 install_lib.py
+-a----         10/4/2025   5:27 PM           2612 install_scripts.py
+-a----         10/4/2025   5:27 PM            628 launcher manifest.xml
+-a----         10/4/2025   5:27 PM           4946 py36compat.py
+-a----         10/4/2025   5:27 PM            468 register.py
+-a----         10/4/2025   5:27 PM           2128 rotate.py
+-a----         10/4/2025   5:27 PM            658 saveopts.py
+-a----         10/4/2025   5:27 PM           7071 sdist.py
+-a----         10/4/2025   5:27 PM           5086 setopt.py
+-a----         10/4/2025   5:27 PM           8102 test.py
+-a----         10/4/2025   5:27 PM            462 upload.py
+-a----         10/4/2025   5:27 PM           7494 upload_docs.py
+-a----         10/4/2025   5:27 PM            396 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\command\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3899 alias.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          25581 bdist_egg.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2187 bdist_rpm.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6993 build.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4120 build_clib.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          22007 build_ext.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          23173 build_py.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10915 develop.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7977 dist_info.cpython-311.pyc
+-a----         10/4/2025   5:28 PM         119332 easy_install.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          51410 editable_wheel.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          39830 egg_info.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6812 install.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4125 install_egg_info.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6407 install_lib.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4276 install_scripts.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           8033 py36compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1123 register.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4183 rotate.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1363 saveopts.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          13435 sdist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7675 setopt.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          14616 test.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1087 upload.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          11938 upload_docs.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            632 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\config
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                _validate_pyproject
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          16319 expand.py
+-a----         10/4/2025   5:27 PM          19304 pyprojecttoml.py
+-a----         10/4/2025   5:27 PM          25198 setupcfg.py
+-a----         10/4/2025   5:27 PM          13398 _apply_pyprojecttoml.py
+-a----         10/4/2025   5:27 PM           1121 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\config\_validate_pyproject
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          11266 error_reporting.py
+-a----         10/4/2025   5:27 PM           1153 extra_validations.py
+-a----         10/4/2025   5:27 PM           1612 fastjsonschema_exceptions.py
+-a----         10/4/2025   5:27 PM         269900 fastjsonschema_validations.py
+-a----         10/4/2025   5:27 PM           8736 formats.py
+-a----         10/4/2025   5:27 PM           1038 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\config\_validate_p
+    yproject\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          20206 error_reporting.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1864 extra_validations.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3239 fastjsonschema_exceptions.cpython-311.pyc
+-a----         10/4/2025   5:28 PM         192637 fastjsonschema_validations.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          14354 formats.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2315 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\config\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          28241 expand.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          27439 pyprojecttoml.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          33023 setupcfg.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          22530 _apply_pyprojecttoml.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2027 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\extern
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           2512 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\extern\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           4391 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_distutils
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                command
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           8603 archive_util.py
+-a----         10/4/2025   5:27 PM          14789 bcppcompiler.py
+-a----         10/4/2025   5:27 PM          47369 ccompiler.py
+-a----         10/4/2025   5:27 PM          17973 cmd.py
+-a----         10/4/2025   5:27 PM           4920 config.py
+-a----         10/4/2025   5:27 PM           9451 core.py
+-a----         10/4/2025   5:27 PM          12537 cygwinccompiler.py
+-a----         10/4/2025   5:27 PM            139 debug.py
+-a----         10/4/2025   5:27 PM           3423 dep_util.py
+-a----         10/4/2025   5:27 PM           8082 dir_util.py
+-a----         10/4/2025   5:27 PM          50186 dist.py
+-a----         10/4/2025   5:27 PM           3589 errors.py
+-a----         10/4/2025   5:27 PM          10270 extension.py
+-a----         10/4/2025   5:27 PM          17910 fancy_getopt.py
+-a----         10/4/2025   5:27 PM          13713 filelist.py
+-a----         10/4/2025   5:27 PM           8226 file_util.py
+-a----         10/4/2025   5:27 PM           1972 log.py
+-a----         10/4/2025   5:27 PM          30235 msvc9compiler.py
+-a----         10/4/2025   5:27 PM          23602 msvccompiler.py
+-a----         10/4/2025   5:27 PM            217 py38compat.py
+-a----         10/4/2025   5:27 PM            639 py39compat.py
+-a----         10/4/2025   5:27 PM           3517 spawn.py
+-a----         10/4/2025   5:27 PM          18858 sysconfig.py
+-a----         10/4/2025   5:27 PM          12096 text_file.py
+-a----         10/4/2025   5:27 PM          15641 unixccompiler.py
+-a----         10/4/2025   5:27 PM          18128 util.py
+-a----         10/4/2025   5:27 PM          12952 version.py
+-a----         10/4/2025   5:27 PM           5248 versionpredicate.py
+-a----         10/4/2025   5:27 PM           1330 _collections.py
+-a----         10/4/2025   5:27 PM            411 _functools.py
+-a----         10/4/2025   5:27 PM            239 _macos_compat.py
+-a----         10/4/2025   5:27 PM          19672 _msvccompiler.py
+-a----         10/4/2025   5:27 PM            537 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_distutils\command
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           5441 bdist.py
+-a----         10/4/2025   5:27 PM           4701 bdist_dumb.py
+-a----         10/4/2025   5:27 PM          22051 bdist_rpm.py
+-a----         10/4/2025   5:27 PM           5617 build.py
+-a----         10/4/2025   5:27 PM           7728 build_clib.py
+-a----         10/4/2025   5:27 PM          31558 build_ext.py
+-a----         10/4/2025   5:27 PM          16568 build_py.py
+-a----         10/4/2025   5:27 PM           5624 build_scripts.py
+-a----         10/4/2025   5:27 PM           4888 check.py
+-a----         10/4/2025   5:27 PM           2603 clean.py
+-a----         10/4/2025   5:27 PM          13137 config.py
+-a----         10/4/2025   5:27 PM          30221 install.py
+-a----         10/4/2025   5:27 PM           2779 install_data.py
+-a----         10/4/2025   5:27 PM           2785 install_egg_info.py
+-a----         10/4/2025   5:27 PM           1189 install_headers.py
+-a----         10/4/2025   5:27 PM           8434 install_lib.py
+-a----         10/4/2025   5:27 PM           1936 install_scripts.py
+-a----         10/4/2025   5:27 PM            672 py37compat.py
+-a----         10/4/2025   5:27 PM          11765 register.py
+-a----         10/4/2025   5:27 PM          19241 sdist.py
+-a----         10/4/2025   5:27 PM           7477 upload.py
+-a----         10/4/2025   5:27 PM           1614 _framework_compat.py
+-a----         10/4/2025   5:27 PM            430 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_distutils\command
+    \__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           6034 bdist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           5759 bdist_dumb.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          23293 bdist_rpm.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6089 build.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7792 build_clib.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          30334 build_ext.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          17610 build_py.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7861 build_scripts.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7523 check.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3191 clean.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          16254 config.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          29442 install.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3776 install_data.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           5202 install_egg_info.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2359 install_headers.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           8691 install_lib.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3156 install_scripts.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1537 py37compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          15523 register.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          23831 sdist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10472 upload.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2781 _framework_compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            540 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_distutils\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10655 archive_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          13481 bcppcompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          46380 ccompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          18894 cmd.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6043 config.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           9987 core.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          13611 cygwinccompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            320 debug.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3987 dep_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10362 dir_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          55409 dist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6793 errors.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10174 extension.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          17239 fancy_getopt.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          17628 filelist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10682 file_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3928 log.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          33586 msvc9compiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          26988 msvccompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            620 py38compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            988 py39compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4457 spawn.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          21984 sysconfig.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          11269 text_file.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          16525 unixccompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          20879 util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          11344 version.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7745 versionpredicate.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2918 _collections.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            859 _functools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            568 _macos_compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          25103 _msvccompiler.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            768 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                importlib_metadata
+d-----         10/4/2025   5:27 PM                importlib_resources
+d-----         10/4/2025   5:27 PM                jaraco
+d-----         10/4/2025   5:27 PM                more_itertools
+d-----         10/4/2025   5:27 PM                packaging
+d-----         10/4/2025   5:27 PM                pyparsing
+d-----         10/4/2025   5:27 PM                tomli
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          15130 ordered_set.py
+-a----         10/4/2025   5:27 PM          87149 typing_extensions.py
+-a----         10/4/2025   5:27 PM           8425 zipp.py
+-a----         10/4/2025   5:27 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\importlib_metadata
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           1862 _adapters.py
+-a----         10/4/2025   5:27 PM            743 _collections.py
+-a----         10/4/2025   5:27 PM           1828 _compat.py
+-a----         10/4/2025   5:27 PM           2895 _functools.py
+-a----         10/4/2025   5:27 PM           2068 _itertools.py
+-a----         10/4/2025   5:27 PM           1154 _meta.py
+-a----         10/4/2025   5:27 PM           2166 _text.py
+-a----         10/4/2025   5:27 PM          30130 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\importlib_
+    metadata\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           3843 _adapters.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2190 _collections.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2712 _compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3630 _functools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2593 _itertools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2997 _meta.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4388 _text.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          58230 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\importlib_resources
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           3886 abc.py
+-a----         10/4/2025   5:27 PM           3566 readers.py
+-a----         10/4/2025   5:27 PM           2836 simple.py
+-a----         10/4/2025   5:27 PM           4504 _adapters.py
+-a----         10/4/2025   5:27 PM           2741 _common.py
+-a----         10/4/2025   5:27 PM           2706 _compat.py
+-a----         10/4/2025   5:27 PM            884 _itertools.py
+-a----         10/4/2025   5:27 PM           3494 _legacy.py
+-a----         10/4/2025   5:27 PM            506 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\importlib_
+    resources\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           7486 abc.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           8360 readers.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6382 simple.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          10742 _adapters.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4269 _common.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           5554 _compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1387 _itertools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6485 _legacy.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            825 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\jaraco
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                text
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           5420 context.py
+-a----         10/4/2025   5:27 PM          13512 functools.py
+-a----         10/4/2025   5:27 PM              0 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\jaraco\text
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          15517 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\jaraco\tex
+    t\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          26592 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\jaraco\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           9421 context.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          20278 functools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            198 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\more_itertools
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM         117959 more.py
+-a----         10/4/2025   5:27 PM          16256 recipes.py
+-a----         10/4/2025   5:27 PM             82 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\more_itert
+    ools\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM         149178 more.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          23760 recipes.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            291 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\packaging
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           8493 markers.py
+-a----         10/4/2025   5:27 PM           4700 requirements.py
+-a----         10/4/2025   5:27 PM          30110 specifiers.py
+-a----         10/4/2025   5:27 PM          15699 tags.py
+-a----         10/4/2025   5:27 PM           4200 utils.py
+-a----         10/4/2025   5:27 PM          14665 version.py
+-a----         10/4/2025   5:27 PM          11488 _manylinux.py
+-a----         10/4/2025   5:27 PM           4378 _musllinux.py
+-a----         10/4/2025   5:27 PM           1431 _structures.py
+-a----         10/4/2025   5:27 PM            661 __about__.py
+-a----         10/4/2025   5:27 PM            497 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\packaging\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          16531 markers.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7646 requirements.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          34363 specifiers.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          21348 tags.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6683 utils.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          21875 version.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          13229 _manylinux.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7997 _musllinux.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3685 _structures.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            642 __about__.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            563 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\pyparsing
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                diagram
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM           6426 actions.py
+-a----         10/4/2025   5:27 PM          12936 common.py
+-a----         10/4/2025   5:27 PM         213310 core.py
+-a----         10/4/2025   5:27 PM           9023 exceptions.py
+-a----         10/4/2025   5:27 PM          39129 helpers.py
+-a----         10/4/2025   5:27 PM          25341 results.py
+-a----         10/4/2025   5:27 PM          13402 testing.py
+-a----         10/4/2025   5:27 PM          10787 unicode.py
+-a----         10/4/2025   5:27 PM           6805 util.py
+-a----         10/4/2025   5:27 PM           9159 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\pyparsing\diagram
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          23668 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\pyparsing\
+    diagram\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          27999 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\pyparsing\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM           8462 actions.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          14784 common.cpython-311.pyc
+-a----         10/4/2025   5:28 PM         277636 core.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          12926 exceptions.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          53627 helpers.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          36310 results.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          19506 testing.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          15364 unicode.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          14263 util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           8336 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\tomli
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:28 PM                __pycache__
+-a----         10/4/2025   5:27 PM          22633 _parser.py
+-a----         10/4/2025   5:27 PM           2943 _re.py
+-a----         10/4/2025   5:27 PM            254 _types.py
+-a----         10/4/2025   5:27 PM            396 __init__.py
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\tomli\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          30852 _parser.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4492 _re.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            405 _types.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            413 __init__.cpython-311.pyc
+
+
+    Directory:
+    D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\_vendor\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          21777 ordered_set.cpython-311.pyc
+-a----         10/4/2025   5:28 PM         107608 typing_extensions.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          15984 zipp.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            191 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:28 PM          10160 archive_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          28093 build_meta.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7971 depends.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1286 dep_util.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          31115 discovery.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          64052 dist.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2947 errors.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6803 extension.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           6560 glob.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           5610 installer.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1526 launch.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           2044 logging.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           7003 monkey.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          64176 msvc.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           5658 namespaces.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          60753 package_index.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            713 py34compat.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          27329 sandbox.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1815 unicode_utils.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            433 version.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          15488 wheel.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1430 windows_support.cpython-311.pyc
+-a----         10/4/2025   5:28 PM            638 _deprecation_warning.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           4787 _entry_points.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           3651 _imp.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1951 _importlib.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1150 _itertools.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1471 _path.cpython-311.pyc
+-a----         10/4/2025   5:28 PM           1132 _reqs.cpython-311.pyc
+-a----         10/4/2025   5:28 PM          12903 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\setuptools-65.5.0.dist-info
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM           2740 entry_points.txt
+-a----         10/4/2025   5:28 PM              4 INSTALLER
+-a----         10/4/2025   5:27 PM           1050 LICENSE
+-a----         10/4/2025   5:27 PM           6301 METADATA
+-a----         10/4/2025   5:28 PM          37694 RECORD
+-a----         10/4/2025   5:28 PM              0 REQUESTED
+-a----         10/4/2025   5:27 PM             41 top_level.txt
+-a----         10/4/2025   5:27 PM             92 WHEEL
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\_distutils_hack
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         10/4/2025   5:27 PM                __pycache__
+-a----         10/4/2025   5:26 PM             44 override.py
+-a----         10/4/2025   5:26 PM           6128 __init__.py
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Lib\site-packages\_distutils_hack\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:27 PM            310 override.cpython-311.pyc
+-a----         10/4/2025   5:27 PM          11153 __init__.cpython-311.pyc
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\.venv\Scripts
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   8:27 PM           1771 activate
+-a----         10/4/2025   8:27 PM           1004 activate.bat
+-a----         10/4/2025   8:27 PM          26199 Activate.ps1
+-a----         10/4/2025   8:27 PM            393 deactivate.bat
+-a----         10/4/2025   8:27 PM         274712 python.exe
+-a----         10/4/2025   8:27 PM         263448 pythonw.exe
+
+
+    Directory: D:\Sherin\Sherin_Model_backup_20251004_202652\Core\__pycache__
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   5:25 PM           7869 llm.cpython-313.pyc
+-a----         10/4/2025  10:10 AM            614 router.cpython-311.pyc
+-a----         10/4/2025   5:25 PM            771 router.cpython-313.pyc
+
+
+    Directory: D:\Sherin\SSD_Test
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/4/2025   9:22 PM        8388608 block_01.bin
+-a----         10/4/2025   9:22 PM        8388608 block_02.bin
+-a----         10/4/2025   9:22 PM        8388608 block_03.bin
+-a----         10/4/2025   9:22 PM        8388608 block_04.bin
+-a----         10/4/2025   9:22 PM        8388608 block_05.bin
+-a----         10/4/2025   9:22 PM        8388608 block_06.bin
+
+
+    Directory: D:\FOUND.000
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/6/2025   9:07 AM         262144 FILE0000.CHK
+-a----         10/6/2025   9:07 AM     2827354112 FILE0001.CHK
+-a----         10/6/2025   9:07 AM     1040187392 FILE0002.CHK
+-a----         10/6/2025   9:07 AM       89128960 FILE0003.CHK
+-a----         10/6/2025   9:07 AM       78512128 FILE0004.CHK
+-a----         10/6/2025   9:07 AM     3002728448 FILE0005.CHK
+-a----         10/6/2025   9:07 AM         131072 FILE0006.CHK
+-a----         10/6/2025   9:07 AM         393216 FILE0007.CHK
+-a----         10/6/2025   9:07 AM         917504 FILE0008.CHK
+-a----         10/6/2025   9:07 AM        1179648 FILE0009.CHK
+-a----         10/6/2025   9:07 AM        1048576 FILE0010.CHK
+-a----         10/6/2025   9:07 AM         917504 FILE0011.CHK
+
+
+    Directory: D:\EFSTMPWP
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         10/7/2025   3:52 PM  1225564094464 fil41D6.tmp
+
+
+PS D:\>

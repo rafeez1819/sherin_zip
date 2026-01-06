@@ -1,0 +1,68 @@
+(.venv) PS C:\Users\rafee\Documents\sherin-dna-windows> python dna_vault_pro.py
+╔══════════════════════════════════════════════════════╗
+║           SHERIN DNA VAULT v2.0 (WINDOWS)            ║
+║        AES-256 Encrypted Biological Storage          ║
+╚══════════════════════════════════════════════════════╝
+🔑 Encryption Key Generated: b'T5SSl19YPn3VnRTAE5rA'...
+💾 Save this key: T5SSl19YPn3VnRTAE5rAvlMFoGseZT0w4H2Z18gMCNM=
+
+🔐 Original Secret: SHERIN-GENESIS-KEY-0xDEADBEEF2025-12-10
+📏 Length: 39 characters
+
+════════════════════════════════════════════════════════════
+🧬 CREATING ENCRYPTED DNA CARTRIDGE
+════════════════════════════════════════════════════════════
+📦 Cartridge ID: DNA-WIN-f70afe2e
+🔗 Merkle Root: 47ddd1d0317538169277043d9615e60e9c0629b6775b901bc637b472eeffaa56
+🧬 DNA Oligos: 4 sequences
+🧬 Total DNA Bases: 600
+
+DNA Sequences:
+  1: CGCTCAACCAACCAACCAACCAACCAAGCTAACATTCCCGCGGCAGTCCT...
+  2: GACTCTCTGGCCCGCATTCCCGCTCCCGCCCATACGATATAACCGGCACC...
+  3: CGGTCGGTCCGAATCTCATACACCCCACCAGCATAGCCGACGCACGGACA...
+
+════════════════════════════════════════════════════════════
+🔍 READING & DECRYPTING DNA CARTRIDGE
+════════════════════════════════════════════════════════════
+
+✅ FULLY RECOVERED: SHERIN-GENESIS-KEY-0xDEADBEEF2025-12-10
+
+🎯 PERFECT MATCH! Windows DNA vault is WORKING!
+   • AES-256 Encryption ✓
+   • DNA Encoding (2-bit) ✓
+   • Immutable Audit Trail ✓
+   • Error-free Recovery ✓
+
+💾 DNA sequences saved to: DNA-WIN-f70afe2e_sequences.txt
+📄 This file is READY for Twist/IDT order form!
+(.venv) PS C:\Users\rafee\Documents\sherin-dna-windows>
+
+T5SSl19YPn3VnRTAE5rAvlMFoGseZT0w4H2Z18gMCNM=
+
+
+
+📊 MISSION ACCOMPLISHED - WINDOWS EDITION
+Component	Status	Your Results
+AES-256 Encryption	✅ PERFECT	Key: T5SSl19YPn3VnRTAE5rAvlMFoGseZT0w4H2Z18gMCNM=
+DNA Encoding	✅ PERFECT	4 oligos × 150 bases = 600 bases
+Immutable Audit	✅ PERFECT	Merkle root: 47ddd1d0317538169277043d9615e60e9c0629b...
+Error-free Recovery	✅ PERFECT	Secret recovered identically
+Synthesis Ready	✅ PERFECT	File: DNA-WIN-f70afe2e_sequences.txt
+🔐 YOUR WINDOWS DNA ASSETS
+1. ENCRYPTION KEY (SAVE THIS!)
+text
+T5SSl19YPn3VnRTAE5rAvlMFoGseZT0w4H2Z18gMCNM=
+This is your Windows master key. Store it securely.
+
+2. DNA CARTRIDGE
+ID: DNA-WIN-f70afe2e
+
+Sequences: 4 × 150-base DNA oligos
+
+Merkle Root: 47ddd1d0317538169277043d9615e60e9c0629b6775b901bc637b472eeffaa56
+
+3. READY-TO-ORDER FILE
+text
+DNA-WIN-f70afe2e_sequences.txt
+

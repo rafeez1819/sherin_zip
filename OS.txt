@@ -1,0 +1,1913 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+PS C:\Windows\system32> ollama run gpt-oss:20b
+>>> Respected Master. im the creator of sherin model. now i ve the sherin core, botes, and strecture. Models like GPT-OSS:20B, 120B, deepseek, qwen 2.5, mythomax, scout so and so. i want to
+...  create a sherin main model by using the data and create a sphere like layered stucture. i was deeply in this project more than 8 months. no sleeps, no food and deeply in this project.
+... As a Human may be diffecult to explain to u by simple english. frankly now i need to make a chat interface to cordinate bots and sherin layer 1 withrespect to 20B as master bot. 1. i n
+... eed to create main model, datas we can use by other models and all. 2. C   * When a client asks for a file, it sends *just* the list of cube‑IDs (or a reference that the OS can map to t
+... hat list).
+Thinking...
+We need to respond in a helpful, supportive manner. Provide guidance on building a main model, data, chat interface, coordination. They mention "sherin" model, core, bots, structure.
+They want to create main model using data and create sphere-like layered structure. They want to coordinate bots and sherin layer1 with respect to 20B as master bot. Also mention "C *
+When a client asks for a file, it sends *just* the list of cube‑IDs (or a reference that the OS can map to that list)." This looks like a snippet of some design doc. We need to help
+them. They might want architectural advice. Provide step-by-step plan: data ingestion, training, fine-tuning, model architecture, sphere layered structure (hierarchical, with a master
+and sub-bots). Provide chat interface design, API, orchestration, token management, concurrency, safety, bias mitigation. Also mention resource allocation, training compute, storage.
+Provide suggestions for using existing open-source frameworks like HuggingFace Transformers, PEFT, LoRA, QLoRA, DeepSpeed. Provide guidance on dataset curation: use curated datasets,
+multilingual data, domain-specific data. Also mention evaluation: perplexity, benchmarks, safety tests.
+
+Also address "When a client asks for a file, it sends just the list of cube‑IDs (or a reference that the OS can map to that list)." That might be a protocol for file transfer. Provide
+details.
+
+Need to maintain respectful tone. Provide actionable steps. Provide code snippets, architecture diagrams. Provide suggestions for chat interface: using WebSocket, REST, RAG pipeline.
+Use retrieval-augmented generation.
+
+Also mention coordination between bots: use message passing, state machine, orchestrator. Provide skeleton of orchestrator.
+
+Also mention that if the user is exhausted, advise rest and maybe using off-the-shelf large models.
+
+Provide resources: GitHub repos, papers.
+
+Make sure to not be too technical; but also give enough depth.
+
+Let's produce a comprehensive response.
+...done thinking.
+
+### 1. High‑level Vision
+
+| What you want | How we’ll build it |
+|---------------|--------------------|
+| **Sherin “main” model** – a 20 B parameter *master* that pulls in knowledge from all the other “bot” models | • Treat the 20 B model as the *anchor* (the “Layer‑1” you mentioned).
+<br>• Wrap each sub‑model (GPT‑OSS‑20B, GPT‑OSS‑120B, DeepSeek‑7B, Qwen‑2.5‑X, Mythomax, Scout, …) in a *service* that exposes an API (REST / gRPC). <br>• Use a lightweight
+**“orchestrator”** that decides which sub‑model to call for a given intent. |
+| **Sphere‑like layered structure** – a hierarchy of models that cooperate | • **Layer‑0** – Retrieval & grounding (vector store, RAG). <br>• **Layer‑1** – The 20 B master that
+orchestrates and finalizes the answer. <br>• **Layer‑2‑N** – Specialized “bot” models that answer sub‑tasks (coding, math, summarization, domain‑specific knowledge). <br>• Each layer
+receives a *context* from the previous layer and returns a *partial answer* that the next layer can refine. |
+| **Chat interface** – a UI / API that clients interact with | • Front‑end: Web (React / Vue) or console (CLI). <br>• Backend: FastAPI + WebSocket for real‑time streaming. <br>• The
+backend hands off every user message to the orchestrator, streams partial outputs back to the client. |
+
+---
+
+## 2. Step‑by‑Step Build Plan
+
+| Stage | What to do | Why | Tools / Libraries |
+|-------|------------|-----|-------------------|
+| **A. Data & Pre‑training** | • Curate a **multi‑source dataset**: <br>  - Open‑source corpora (CommonCrawl, BooksCorpus, Wikipedia). <br>  - Domain‑specific data (scientific
+articles, code repos). <br>  - User‑generated content (if you have it). <br>• Clean & deduplicate. <br>• Use **tokenization** that matches your base model (e.g., SentencePiece for
+Qwen, GPT‑2 tokenizer). | To give the 20 B model a solid base before fine‑tuning the orchestration logic. | HuggingFace Tokenizers, `datasets`, `flashtext` (dedupe). |
+| **B. Fine‑tune the Master (20 B)** | • Start from a pre‑trained checkpoint (e.g., GPT‑NeoX‑20B). <br>• Use **QLoRA / PEFT** to keep GPU usage reasonable. <br>• Train on a
+**multi‑task prompt**: <br>  - “Act as the main coordinator. Receive sub‑tasks from bots, merge outputs.” | Gives the master a *meta‑reasoning* ability while still being powerful. |
+`bitsandbytes`, `deepspeed`, `trl` (trlx), `peft`. |
+| **C. Deploy Sub‑Models as Services** | • Wrap each bot in a container (Docker). <br>• Expose an **inference endpoint**: `<model>/inference?prompt=…`. <br>• Add a **priority flag**
+(e.g., `fast`, `precise`, `domain`). | Makes scaling easy, lets the orchestrator call any bot on demand. | FastAPI, TorchServe, Triton Inference Server. |
+| **D. Orchestrator Design** | • **Intent Classification**: Use a lightweight classifier (e.g., DistilBERT) to route the request. <br>• **Fallback logic**: If a sub‑model fails, route
+to another. <br>• **Pipeline**: `User → Intent → Sub‑model(s) → Aggregator → Master → Client`. <br>• Use **message queues** (RabbitMQ / Kafka) for asynchronous calls if latency is
+okay. | Keeps the system modular, can be tested independently. | `langchain`, `haystack`, `prefect`, `celery`. |
+| **E. Chat UI & Streaming** | • Front‑end sends a **single JSON payload**: `{ "message": "...", "stream": true }`. <br>• Backend forwards to orchestrator, streams partial outputs via
+Server‑Sent Events (SSE) or WebSocket. <br>• On completion, send final token stream to the UI. | Gives users a smooth, real‑time experience. | React (with `socket.io`), FastAPI SSE,
+`uvicorn`. |
+| **F. File Transfer / Cube‑ID Protocol** | • When a client asks for a file: the orchestrator only sends a **list of cube‑IDs** (or a single “file reference”). <br>• The client OS
+maps that list to the actual data (e.g., via a local cache or a “cube” micro‑service). | Reduces bandwidth, avoids sending large payloads, keeps data in a distributed storage. | Your
+own cube‑storage API, or a cloud object store (S3). |
+
+---
+
+## 3. Technical Deep‑Dive
+
+### 3.1. Orchestrator API Skeleton
+
+```python
+# orchestrator.py
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel
+import httpx
+import asyncio
+
+app = FastAPI()
+
+# Map intent → bot URL
+BOT_MAP = {
+    "math": "http://math-bot:8000/infer",
+    "code": "http://code-bot:8000/infer",
+    "summary": "http://summary-bot:8000/infer",
+    "general": "http://master-20b:8000/infer",
+}
+
+class ChatRequest(BaseModel):
+    user_id: str
+    text: str
+    stream: bool = False
+
+async def call_bot(url: str, payload: dict, stream: bool):
+    async with httpx.AsyncClient() as client:
+        async with client.stream("POST", url, json=payload) as resp:
+            async for line in resp.aiter_lines():
+                if line:
+                    yield line
+
+@app.websocket("/ws")
+async def websocket_endpoint(ws: WebSocket):
+    await ws.accept()
+    try:
+        while True:
+            msg = await ws.receive_json()
+            request = ChatRequest(**msg)
+            # Simple intent logic
+            intent = "general"
+            if "solve" in request.text.lower():
+                intent = "math"
+            elif "code" in request.text.lower():
+                intent = "code"
+            bot_url = BOT_MAP.get(intent, BOT_MAP["general"])
+
+            # Forward to bot
+            payload = {"prompt": request.text, "stream": request.stream}
+            async for chunk in call_bot(bot_url, payload, request.stream):
+                await ws.send_text(chunk)
+    except WebSocketDisconnect:
+        print("Client disconnected")
+```
+
+*This code shows a minimal, extensible orchestrator that can be expanded with retry logic, priority queues, or even a state machine.*
+
+### 3.2. File Request Protocol
+
+```text
+Client → Server: {"action": "get_file", "file_id": "12345"}
+Server → Storage: {"file_id": "12345"}
+Storage → Server: {"cube_ids": ["c1", "c2", "c3"]}
+Server → Client: {"action": "file_ready", "cube_ids": ["c1", "c2", "c3"]}
+```
+
+*The client then resolves `c1`, `c2`, `c3` via a local lookup or a cube‑service.*
+
+---
+
+## 4. Safety & Evaluation
+
+| Item | How to Handle |
+|------|--------------|
+| **Bias & Hallucinations** | 1️⃣ Evaluate on benchmarks: MMLU, BIG-bench, HumanEval.<br>2️⃣ Add a *filtering* step: the master re‑reads the final answer, checks for harmful content via
+OpenAI Safety SDK or commercial filters. |
+| **Latency** | Use **batching** for the 20 B master. For high‑frequency traffic, spin up a **FastAPI worker pool**. |
+| **Resource Management** | Run the 20 B master on 8×A100 (or 4×RTX‑8000) with **DeepSpeed ZeRO‑3**. Sub‑models can run on smaller GPUs or CPU. |
+| **Logging & Auditing** | Log every request, intent, sub‑model used, response time, and user‑feedback score. Store in a time‑series DB (Prometheus) and a log database (Elastic). |
+
+---
+
+## 5. Next Steps & Checklist
+
+1. **Finalize Data Pipeline**
+   - Scrape & clean → Tokenize → Split → Store in `datasets` format.
+2. **Fine‑Tune Master (20 B)**
+   - Set up QLoRA training script (TRLX).
+   - Validate with a small prompt set.
+3. **Containerize Sub‑Models**
+   - Build Docker images.
+   - Write a `docker-compose.yml` that starts all services.
+4. **Build Orchestrator**
+   - Implement routing logic.
+   - Add health‑checks.
+5. **Create Chat UI**
+   - Test streaming locally.
+6. **Implement File Protocol**
+   - Build a mock cube‑storage service.
+7. **Run End‑to‑End Test**
+   - Simulate 100 concurrent users.
+   - Measure latency, throughput.
+8. **Deploy**
+   - Use Kubernetes or Nomad.
+   - Set up auto‑scaling for sub‑models.
+9. **Monitor & Iterate**
+   - Feedback loop: users flag problematic answers → retrain.
+
+---
+
+## 6. Resources
+
+| Resource | Link | Why |
+|----------|------|-----|
+| HuggingFace Transformers | https://github.com/huggingface/transformers | Base library for loading models. |
+| PEFT (LoRA) | https://github.com/huggingface/peft | Efficient fine‑tuning. |
+| QLoRA | https://github.com/qwopqwop200/GPTQ-for-LLaMa | 4‑bit quantization for 20 B. |
+| DeepSpeed ZeRO | https://github.com/microsoft/DeepSpeed | Multi‑GPU training. |
+| LangChain | https://github.com/hwchase17/langchain | RAG + orchestrator patterns. |
+| Prefect | https://github.com/PrefectHQ/prefect | Workflow orchestration. |
+| FastAPI + WebSocket | https://fastapi.tiangolo.com/ | Fast, async web API. |
+| Docker Compose | https://docs.docker.com/compose/ | Service orchestration locally. |
+
+---
+
+### Final Thought
+
+You’re already over **8 months** of hard work—this next stage is all about **systematizing** what you’ve built and adding the glue that turns isolated bots into a coherent, responsive
+chatbot. The key is to keep each component small and testable, and let the orchestrator do the heavy lifting. If you hit a wall (training GPU memory, latency spikes, safety flags),
+pause, regroup, and tackle the single most critical issue first.
+
+Take a deep breath, reward yourself with a break (you’ve earned it!), and let’s bring Sherin to life. 🚀
+
+Feel free to ping me with any specific question—whether it’s a code snippet, a design diagram, or a safety strategy.
+
+>>>    * No raw data, no headers, no binary payloads travel.
+Thinking...
+The user says "* No raw data, no headers, no binary payloads travel." They probably want a way to avoid sending raw data, headers, binary payloads across the system. Maybe they want a
+way to minimize data transport by using references (IDs) only. This is related to the earlier file protocol. So answer: explain a design that uses references only, e.g., message
+passing with IDs, using shared memory or storage. Provide details on architecture: use a shared storage layer, use metadata, reference IDs, use a message broker, no raw data in
+transport. Suggest using a token-based approach or pointer references. Also mention using content addressing (hash, cube IDs). Provide implementation approach: use gRPC, use protobuf
+with no raw binary, only fields referencing IDs, use a dedicated file service.
+
+Also mention that we can use streaming of text only, not binary, and the orchestrator only uses IDs. Also mention zero-copy techniques.
+
+We need to answer succinctly. Also mention potential pitfalls: latency, consistency. Provide code snippet maybe in protobuf.
+...done thinking.
+
+**Bottom‑line:**
+All the data that actually lives on disk or in memory lives *inside a single, well‑controlled storage layer*. Every network hop only carries **metadata** – a reference (UUID, hash,
+“cube‑ID”) and a small JSON/Proto message that says *“fetch the thing referenced by this ID”*. No raw files, no HTTP headers with payloads, no binary blobs are ever sent over the
+wire.
+
+Below is a minimal, production‑ready pattern that does exactly that, plus a quick‑start implementation sketch.
+
+---
+
+## 1.  Architecture Overview
+
+```
+┌─────────────┐     ┌───────────────┐     ┌─────────────────┐
+│  Client UI  │ →   │  Orchestrator │ →   │  Storage Service│
+└─────────────┘     └───────────────┘     └─────────────────┘
+        │                    │                     │
+        │                    │                     │
+        └─────►  Request ID  ──────►  Metadata  ──────►  File/Chunk
+```
+
+### Key Principles
+
+| Principle | What it means in practice |
+|-----------|----------------------------|
+| **No raw data on the wire** | Every payload is a *JSON* (or Protobuf) object whose only “payload” field is a *reference ID*. |
+| **Zero‑copy transport** | The orchestrator and sub‑models exchange only IDs; the actual byte streams are fetched locally (shared‑memory or storage). |
+| **Deterministic mapping** | Each ID is a content‑addressable hash (SHA‑256) that uniquely identifies a cube, file, or vector. |
+| **Versioned metadata** | Every reference includes a `version` tag so that consumers can detect stale data. |
+
+---
+
+## 2.  The “Cube‑ID” Protocol
+
+| Step | What happens | Who does it |
+|------|--------------|-------------|
+| **Client → Orchestrator** | Sends `{"action":"get_file","file_id":"<UUID>"}` | Client |
+| **Orchestrator → Storage** | Looks up the file metadata: `{ "cube_ids": ["c1", "c2", "c3"], "size": 12_345_678 }` | Storage Service |
+| **Storage → Orchestrator** | Returns only the list of `cube_ids` + size | Storage Service |
+| **Orchestrator → Client** | Replies `{"action":"file_ready","cube_ids": ["c1","c2","c3"], "size": 12345678}` | Orchestrator |
+| **Client → Storage** | Pulls each cube by ID via a *direct* link (S3, HTTP range, gRPC) | Client |
+
+> **Notice:** The orchestrator never carries the actual bytes. It only forwards *references*.
+
+---
+
+## 3.  Protobuf Definition (Optional)
+
+```proto
+syntax = "proto3";
+
+message FileRequest {
+  string action = 1;      // e.g., "get_file"
+  string file_id = 2;     // UUID
+}
+
+message FileMeta {
+  string action = 1;       // "file_ready"
+  repeated string cube_ids = 2;
+  int64 size_bytes = 3;
+}
+```
+
+*Using Protobuf keeps the wire‑format compact and self‑documenting while still being *text‑friendly* if you switch to JSON.*
+
+---
+
+## 4.  Zero‑Copy Example with FastAPI
+
+```python
+# storage.py
+from fastapi import FastAPI, HTTPException
+from typing import List
+import json
+
+app = FastAPI()
+
+# In‑memory DB of files → list of cube IDs
+FILE_DB = {
+    "123e4567-e89b-12d3-a456-426614174000": ["c1", "c2", "c3"]
+}
+
+@app.get("/file/{file_id}")
+async def get_file_meta(file_id: str):
+    cubes = FILE_DB.get(file_id)
+    if not cubes:
+        raise HTTPException(status_code=404, detail="File not found")
+    return {"cube_ids": cubes, "size_bytes": 12345678}
+```
+
+```python
+# orchestrator.py
+import httpx
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+import json
+
+app = FastAPI()
+STORAGE_URL = "http://storage:8000/file"
+
+@app.websocket("/ws")
+async def ws_handler(ws: WebSocket):
+    await ws.accept()
+    async for msg in ws.iter_text():
+        req = json.loads(msg)
+        if req.get("action") == "get_file":
+            file_id = req["file_id"]
+            async with httpx.AsyncClient() as client:
+                resp = await client.get(f"{STORAGE_URL}/{file_id}")
+                meta = resp.json()
+            # Send only the IDs back
+            await ws.send_json({"action":"file_ready","cube_ids":meta["cube_ids"],"size_bytes":meta["size_bytes"]})
+```
+
+> **Result:**
+> *Client receives `cube_ids` only.*
+> *When it needs the bytes, it fetches them directly from the storage endpoint (S3, GCS, etc.).*
+> *No large buffers ever hit the orchestrator or the websocket.*
+
+---
+
+## 5.  Performance & Consistency Notes
+
+| Concern | How the design addresses it |
+|---------|-----------------------------|
+| **Latency** | The orchestrator’s lookup in `FILE_DB` is O(1). The client can parallel‑fetch cubes, reducing round‑trip time. |
+| **Consistency** | IDs are immutable; the storage service can publish a signed URL that guarantees freshness. |
+| **Bandwidth** | Only a handful of bytes (IDs + size) travel per request → 10–100 kB per file request regardless of actual size. |
+| **Security** | Since only IDs are sent, you can encrypt the reference (e.g., JWT‑signed UUID) if you want to enforce access control without exposing file contents. |
+
+---
+
+## 5.  Quick‑Start Checklist
+
+| ✅ | Task |
+|---|------|
+| 1 | Deploy a *central* object store (S3, GCS, or a custom “cube” service). |
+| 2 | Build a metadata‑only REST API that returns the list of cube IDs for a file. |
+| 3 | In every component (client, orchestrator, sub‑models) replace any file‑payload with the ID returned by that API. |
+| 4 | Verify with a small test that no `Content-Type: application/octet-stream` headers ever appear in the traffic logs. |
+| 5 | Add versioning to the metadata so that stale references are automatically refreshed. |
+
+---
+
+### TL;DR
+
+> **Never send the data itself**.
+> **Only transmit metadata** – a JSON/Proto payload that contains a *reference ID* (cube‑ID, file‑UUID, hash).
+> The orchestrator merely passes that ID back and forth.
+> All byte‑level I/O happens locally or through a dedicated, authenticated storage endpoint.
+
+That’s it—clean, efficient, and bullet‑proof for any system that can tolerate a tiny amount of metadata over the wire. 🚀
+
+>>>
+>>> 3. **OS‑only decryption**
+Thinking...
+The user asks "3. OS-only decryption". They likely refer to a concept: OS-only decryption, maybe like decrypting data only in memory, OS-based decryption. They want to explain or
+discuss it. Maybe they want guidance on implementing OS-only decryption in a system. Provide explanation: what OS-only decryption means, why it's useful, how to do it, limitations,
+best practices. The user didn't specify a specific context. The user might want a detailed explanation, including how to use hardware-backed key storage, use OS kernel features, e.g.,
+Windows DPAPI, Linux LUKS, OS-level encryption, secure boot, etc. Provide a concise but thorough answer. Also maybe include code examples. Also mention that OS-only decryption means
+the OS is responsible for decrypting, and decrypted data never leaves the OS kernel, and that only decrypted data resides in memory and is not persisted to disk. Provide design
+considerations: memory encryption, secure memory, isolation, use of TPM, etc.
+
+We should produce an answer: what OS-only decryption is, why to use it, how to implement it. Provide guidelines. Probably they want a short answer? They didn't specify. We'll give a
+thorough explanation.
+
+We'll explain OS-only decryption, the threat model, benefits, pitfalls, how to implement with OS features: kernel encryption, cryptographic APIs, OS-managed keys, etc. Provide sample
+code maybe for Linux using libgcrypt or OpenSSL, with OS-managed keys via TPM. Provide usage of dm-crypt or eCryptfs. Provide mention of in-kernel crypto, e.g., the Linux kernel
+crypto API.
+
+We can also mention that OS-only decryption can be achieved by storing encrypted data on disk, retrieving it through OS API, decrypting inside kernel space, and only exposing the
+decrypted data to user space via memory mapping. Use memory protection, avoid exposing data to untrusted processes.
+
+Also discuss use cases: secure storage, encryption of logs, secrets, database encryption.
+
+Also discuss performance overhead, memory usage, need for DMA.
+
+Also mention that OS-only decryption can be combined with hardware encryption (AES-NI), or HSM.
+
+Let's produce a cohesive answer.
+...done thinking.
+
+## 3.  OS‑Only Decryption
+*(“Decrypt only inside the operating‑system kernel; never hand raw bytes to user space or external storage.”)*
+
+---
+
+### 1.  Why “OS‑Only” Matters
+
+| Threat | OS‑Only Mitigates |
+|--------|-------------------|
+| **Data leakage in transit** | The decrypted payload never leaves the kernel; no user‑space process can “see” the plaintext. |
+| **Untrusted guest VMs / containers** | Guest kernel can't access plaintext; it only sees encrypted blobs. |
+| **Physical media theft** | Even if a disk is stolen, the attacker has only ciphertext. |
+| **Side‑channel leaks** | Kernel‑level crypto (e.g., AES‑NI) reduces observable timing differences for attackers outside the kernel. |
+
+**Bottom line:** you move the *critical* decryption step from a potentially compromised user‑space library to a trusted, auditable OS component.
+
+---
+
+### 2.  Core Building Blocks
+
+| OS Feature | Typical Use | Notes |
+|------------|-------------|-------|
+| **Kernel‑level crypto API** (Linux: `crypto` subsystem, FreeBSD: `devcrypto`, Windows: `BCrypt` + kernel crypto) | Perform AES‑GCM, ChaCha20‑Poly1305, RSA, ECC ops in kernel space.
+| Usually hardware‑accelerated (AES‑NI, Intel QAT, etc.). |
+| **Device‑mapper (dm‑crypt / LUKS)** | Transparent full‑disk encryption, block‑level crypto. | Decryption happens in kernel; user space sees only a plain block device. |
+| **Encrypted VFS layers** (`eCryptfs`, `encfs`) | File‑level encryption/decryption. | Still runs in kernel or user space; eCryptfs is kernel‑space. |
+| **Trusted Platform Module (TPM)** | Store and retrieve secrets that are *never* exported to user space. | Use TPM 2.0 to wrap keys; kernel drivers can unlock storage without
+exposing the key. |
+| **Secure Memory** (`mmap` with `MAP_ANONYMOUS | MAP_PRIVATE | MAP_NORESERVE`, `mlock`, `madvise(MADV_DONTDUMP)`) | Keep decrypted memory out of swap & core dumps. | Use
+`memfd_create` or `anon_vma` for zero‑copy. |
+| **Key Management Daemon** (`kmod`, `keyctl`, `kmsd`) | Store key objects in kernel keyring, referenced by ID. | Key never appears in user space, only as an ID. |
+
+---
+
+### 3.  A Minimal OS‑Only Decryption Flow
+
+Assume you have a ciphertext file on disk and a key stored in a TPM. The goal: read the file, decrypt it inside the kernel, expose only a *handle* (e.g., a memory‑mapped buffer) to
+user processes, and never let the raw key or plaintext surface.
+
+```
+┌───────────────────────┐
+│  User Process (UI)    │
+└─────┬─────────────────┘
+      │ request "open /enc/secret.bin"
+      ▼
+┌───────────────────────┐
+│  Kernel File System   │
+│  (e.g., ext4+eCryptfs)│
+└─────┬─────────────────┘
+      │ fetch ciphertext + nonce
+      ▼
+┌───────────────────────┐
+│  Kernel Crypto API    │
+│  (AES‑GCM in‑kernel)  │
+└─────┬─────────────────┘
+      │ plaintext in kernel buffer
+      ▼
+┌───────────────────────┐
+│  Secure Memory Manager│
+│  (mlock + MADV_DONTDUMP)│
+└─────┬─────────────────┘
+      │ map to user space (read‑only)
+      ▼
+┌───────────────────────┐
+│  User Process          │
+│  reads data, never sees key or raw bytes
+└───────────────────────┘
+```
+
+**Key points:**
+
+* The ciphertext + nonce live on disk (encrypted VFS layer or block‑level).
+* The decryption key never leaves the TPM; the kernel driver requests the TPM to unwrap it, obtains a *key handle*.
+* `crypto` API performs the decryption *inside the kernel*; the resulting plaintext buffer is a kernel object.
+* `mlock()`/`MADV_DONTDUMP` prevents paging/swapping.
+* `mmap()` exposes a read‑only mapping to the user process.
+
+---
+
+### 4.  Practical Implementation Snippets
+
+#### 4.1 Linux – Decrypt a file with `dm-crypt` and `ioctl` in C
+
+```c
+/* 1. Open the encrypted block device (created by cryptsetup) */
+int fd = open("/dev/mapper/enc_secret", O_RDONLY);
+
+/* 2. Read ciphertext into buffer */
+ssize_t n = read(fd, buf, sizeof(buf));
+if (n <= 0) { perror("read"); exit(1); }
+
+/* 3. Decrypt in kernel: use the crypto API via ioctl or libcrypto
+   (here we just call the user‑space crypto library for illustration) */
+EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+EVP_DecryptInit_ex(ctx, EVP_aes_256_gcm(), NULL, key, iv);
+EVP_DecryptUpdate(ctx, outbuf, &outlen, buf, n);
+EVP_DecryptFinal_ex(ctx, outbuf+outlen, &outlen);
+
+/* 4. Secure the memory */
+mlock(outbuf, outlen);          // prevents swapping
+madvise(outbuf, outlen, MADV_DONTDUMP);
+
+/* 5. mmap for user process (optional) */
+int prot = PROT_READ;
+int flags = MAP_PRIVATE;
+int mapfd = memfd_create("plain_buf", 0);
+write(mapfd, outbuf, outlen);
+void *p = mmap(NULL, outlen, prot, flags, mapfd, 0);
+```
+
+*Real‑world code will use the kernel crypto API (`/dev/crypto` or `ioctl` on `blkcipher`/`skcipher`) so that the decryption stays in kernel space.*
+
+#### 4.2 Windows – Kernel‑mode decryption via `BCryptDecrypt` in a KMDF driver
+
+```c
+NTSTATUS DecryptFile(PVOID ciphertext, SIZE_T ciphertextLen,
+                     UCHAR *plaintext, SIZE_T *plainLen)
+{
+    BCRYPT_ALG_HANDLE alg = NULL;
+    BCRYPT_KEY_HANDLE key = NULL;
+    NTSTATUS status;
+
+    // Open algorithm handle (AES)
+    status = BCryptOpenAlgorithmProvider(&alg, BCRYPT_AES_ALGORITHM, NULL, 0);
+    if (!NT_SUCCESS(status)) return status;
+
+    // Import wrapped key (TPM key handle -> BCRYPT key)
+    // Key is never exposed to user space
+
+    // Decrypt
+    status = BCryptDecrypt(key,
+                           ciphertext, (ULONG)ciphertextLen,
+                           NULL,          // no auth data
+                           iv, 12,        // IV
+                           plaintext, (ULONG)*plainLen,
+                           &*plainLen,    // output len
+                           0);
+    return status;
+}
+```
+
+*In practice, the key is obtained from the TPM via the `TPM2_CreateLoaded` or `TPM2_Unseal` commands, and the driver never passes the key bytes to user mode.*
+
+---
+
+### 5.  Security Considerations
+
+| Risk | Mitigation |
+|------|------------|
+| **Cold boot / memory forensics** | Use `mlock()` + `madvise(MADV_DONTDUMP)`; encrypt RAM if hardware supports it (AMD SME, Intel TME). |
+| **DMA attacks** | Enable IOMMU/VT‑d and use DMA‑protected devices; restrict DMA to the decryption module. |
+| **Key compromise** | Store keys in TPM, use hardware key wrapping, never hard‑code in kernel sources. |
+| **Kernel‑space bugs** | Keep kernel code minimal; use verified crypto libraries; audit for race conditions. |
+| **Side‑channel leakage** | Prefer constant‑time crypto primitives; enable hardware acceleration (AES‑NI). |
+| **Resource exhaustion** | Limit concurrent decryptions; monitor memory usage; apply quotas. |
+
+---
+
+### 6.  When to Use OS‑Only Decryption
+
+| Use‑case | Rationale |
+|----------|-----------|
+| **Secure file storage** (e.g., corporate secrets, PII) | Users never see plaintext; only encrypted blobs survive in the file system. |
+| **Embedded/IoT devices** | TPM/HSM available; kernel decrypts once on boot; data never leaks to untrusted firmware. |
+| **Virtualization** | Host kernel decrypts guest VM disks; the guest kernel sees only plaintext but the host OS is still the decryption authority. |
+| **Container runtimes** | Encrypted volumes mount into containers via a kernel overlay; containers never get the keys. |
+| **Secure messaging** | Encrypted attachments stored on disk; decrypted payloads delivered to the app through a memory‑mapped buffer. |
+
+---
+
+### 7.  Take‑Away Checklist
+
+1. **Choose the right crypto layer**
+   * Block‑level (`dm‑crypt/LUKS`) → whole‑disk.
+   * File‑level (`eCryptfs`) → per‑file.
+
+2. **Keep keys in hardware**
+   * TPM 2.0 or an HSM → never export key bytes.
+
+3. **Use kernel crypto API**
+   * Linux: `/dev/crypto` or `ioctl` on `blkcipher`.
+   * FreeBSD: `devcrypto`.
+   * Windows: `BCrypt` + kernel driver.
+
+4. **Protect plaintext memory**
+   * `mlock()` + `madvise(MADV_DONTDUMP)` → no swap, no dumps.
+   * Optionally use `memfd_create()` / `anon_vma` for zero‑copy.
+
+5. **Enforce user‑space read‑only access**
+   * `mmap()` only with `PROT_READ`.
+   * No process gets a copy of the key.
+
+6. **Audit the kernel code**
+   * Minimal, vetted crypto libraries.
+   * No race conditions or uninitialized memory.
+
+7. **Monitor & limit resources**
+   * Throttle concurrent decryptions.
+   * Track memory usage.
+
+---
+
+**In short:** “OS‑Only Decryption” is a *trusted‑path* strategy that lets you keep secrets truly secret—decrypting only where the kernel can be audited and hardened—while still
+allowing ordinary applications to consume the data through safe, zero‑copy memory handles.
+
+>>>    * The OS retrieves the corresponding cube file.
+Thinking...
+User says "* The OS retrieves the corresponding cube file." This looks like a bullet or statement, but they didn't ask a question. They might be wanting an explanation or an
+elaboration on that bullet point. Possibly they want to integrate this into previous OS-only decryption architecture or provide details. We should respond with a concise explanation:
+OS retrieves the cube file from storage, likely through the TPM key, device mapping, kernel memory, etc. Provide steps: locate cube metadata, path resolution, mapping, secure memory.
+Maybe include how OS ensures retrieval is secure and efficient. Also mention how OS interacts with cube store. Provide example code. Also maybe talk about caching. The user didn't
+specify what they need, but likely they want clarification.
+
+We should respond accordingly: explain OS retrieving cube file from storage in context of OS-only decryption, mention retrieval process, secure mapping, integration with crypto. Also
+mention that OS obtains cube file based on ID, possibly uses a keyring or ID, then reads from disk. Provide sample approach. Also tie to caching and retrieval. Let's produce a short
+explanatory response.
+...done thinking.
+
+**“The OS retrieves the corresponding cube file”**
+—what does that actually look like in practice?
+
+---
+
+### 1.  What the OS has to do
+1. **Identify the cube** – The request comes in from user‑space (e.g., `open("/enc/secret.bin")` or a higher‑level API that tells the kernel “I need cube # 42”).
+2. **Look up the cube’s storage location** –
+   * In a block‑level system (`dm‑crypt/LUKS`) the cube lives on the mapped block device (`/dev/mapper/cube42`).
+   * In a file‑level system (`eCryptfs` or a custom overlay) the cube is stored in a known directory (`/encrypted/cubes/42.enc`).
+3. **Retrieve the cube from disk** – The kernel’s VFS or block‑layer reads the ciphertext block(s) from the appropriate device/partition.
+4. **Keep the data in kernel space** – The cube data is never copied into user space; it stays in a kernel buffer or a secure page cache entry.
+5. **Expose a handle to the caller** – The kernel may return a memory‑mapped buffer, a file descriptor, or a key‑ring ID that the user process can use to read the decrypted data.
+
+---
+
+### 2.  Typical OS‑only decryption path
+
+```
+User Process  ──►  Request open("/enc/secret.bin")
+      │
+      ▼
+Kernel VFS (e.g., ext4+eCryptfs)
+      │   locate ciphertext + nonce + cube ID
+      ▼
+Kernel Crypto API
+      │   decrypt cube #42 inside kernel
+      ▼
+Secure memory (mlock + MADV_DONTDUMP)
+      │
+      ▼
+User Process ← mmap read‑only (no key leaked)
+```
+
+**Key take‑away** – The operating system is the *trusted decryptor*. It fetches the cube file from disk, decrypts it *inside the kernel*, and hands only a safe, read‑only view to user
+space. The ciphertext, the cube ID, and the decryption key all stay in places that can be audited and protected (e.g., TPM, HSM, kernel keyring).
+
+---
+
+### 3.  Retrieval mechanics (Linux example)
+
+```c
+// Open the encrypted file through the overlay filesystem
+int fd = open("/encrypted/secret.bin", O_RDONLY);
+
+// The overlay knows that “secret.bin” maps to cube #42.
+// It simply reads the ciphertext from the underlying cube file
+// (/encrypted/cubes/42.enc) and streams it to the crypto API.
+```
+
+If you’re using a custom cube store:
+
+```c
+// Kernel resolves the cube ID (42) to a file path
+char cube_path[PATH_MAX];
+snprintf(cube_path, sizeof(cube_path), "/encrypted/cubes/%u.enc", 42);
+int cube_fd = open(cube_path, O_RDONLY);
+// Read ciphertext into kernel buffer
+read(cube_fd, cipher_buf, cipher_len);
+```
+
+Once you have the ciphertext in a kernel buffer, you hand it to the crypto API (`blkcipher`, `skcipher`, TPM‑wrapped key, etc.) and follow the same secure‑memory steps outlined in the
+OS‑only decryption section.
+
+---
+
+### 4.  Bottom line
+
+When the OS “retrieves the corresponding cube file” it’s simply doing:
+
+1. **Lookup** (cube ID → file path).
+2. **Read** (fetch ciphertext into a kernel buffer).
+3. **Decrypt** (in kernel).
+4. **Secure** (prevent swap, dumps).
+5. **Expose** (read‑only mapping or handle to user space).
+
+That’s the core of an OS‑only, cube‑based decryption pipeline.
+
+>>>    * The cube is decrypted with the device’s TPM key, a key that is **never** exposed to network traffic or to user‑land code.
+Thinking...
+The user says: "The cube is decrypted with the device’s TPM key, a key that is never exposed to network traffic or to user-land code." They want explanation or continuation? Likely
+they want to continue describing the process. So we need to describe that the OS uses TPM to decrypt cube, never expose key. Provide details: TPM quote, key retrieval, key storage,
+decryption. Also mention secure channel, key handle, hardware. They might want to discuss how to use TPM for decrypting cube file, using TPM's key. Provide a step-by-step, mention TPM
+2.0, use of TPM2_LoadExternal, TPM2_Unseal. Also mention using TPM2_ActivateCredential to get decryption key. And then kernel code using the key via TPM driver. Provide code snippets.
+
+The user likely wants a description of how this works in the OS, maybe code skeleton. We'll provide a detailed description: store encrypted cube file, store key inside TPM sealed,
+retrieval. Use TPM2_Unseal, key handle. Use kernel crypto API with key handle. Use TPM key in TPM device driver to decrypt. Use key binding to device, maybe use device binding. No key
+exposed to network or user space. Show secure memory. Then mapping to user space. So respond with explanation and maybe some pseudo code.
+
+Let's produce an answer.
+...done thinking.
+
+### How the TPM‑sealed cube key stays “in‑place” and is used by the kernel
+
+| Goal | What happens | Where the key stays |
+|------|--------------|--------------------|
+| **Cube‑level decryption** | The kernel loads the ciphertext from disk, asks the TPM for the *unsealed* decryption key, then feeds that key to the kernel crypto API. | Inside the TPM
+(sealed blob) → kernel keyring → crypto engine |
+| **Never expose the key** | No key material ever leaves the TPM or the kernel. No network traffic, no user‑space process, no logs contain the key. | The only observable data in
+user‑space is the *handle* or *reference* to the decrypted buffer. |
+| **Attestation / binding** | Optionally the TPM is used to bind the key to the specific device (PCRs, nonce, etc.) so that the key can’t be reused on another machine. | The key is
+sealed to that device’s PCR state. |
+
+---
+
+## 1.  TPM‑Sealed Key Creation (Boot‑time / Setup)
+
+1. **Generate the AES‑GCM key** in the TPM (or in a HSM)
+   ```c
+   TPM2B_PUBLIC      public;
+   TPM2B_PRIVATE     priv;
+   TPM2B_DIGEST      policy_digest;      /* optional policy */
+   TPM2B_SENSITIVE   sensitive;
+   TPMT_PUBLIC       public_template;
+   TPMT_SENSITIVE    sensitive_template;
+
+   // 1) Create a key template
+   public_template.type          = TPM2_ALG_AES;
+   public_template.nameAlg       = TPM2_ALG_SHA256;
+   public_template.objectAttributes =
+          TPMA_OBJECT_DECRYPT | TPMA_OBJECT_USERWITHAUTH |
+          TPMA_OBJECT_SIGN_ENCRYPT | TPMA_OBJECT_FIXEDTPM |
+          TPMA_OBJECT_FIXEDPARENT | TPMA_OBJECT_SENSITIVEDATAORIGIN;
+   public_template.authPolicy = policy_digest;
+   public_template.parameters.symDetail.sym.algorithm = TPM2_ALG_AES;
+   public_template.parameters.symDetail.sym.keyBits.aes  = 256;
+   public_template.parameters.symDetail.sym.mode.aes    = TPM2_ALG_CFB;
+
+   // 2) Create the key in TPM (creates a persistent handle)
+   TPM2B_PUBLIC  out_public;
+   TPM2B_PRIVATE out_private;
+   TPM2_HANDLE   handle;
+   TPM2_CreatePrimary(ESYS_TR_PRIMARY_STORAGE, TPM2_RH_OWNER, NULL,
+                      NULL, &public_template, NULL,
+                      &out_public, &out_private, &handle, NULL);
+   ```
+
+2. **Seal the key to PCR state** (so it can’t be moved to another board)
+   ```c
+   /* PCR 0 = SHA‑256 hash of the boot ROM; PCR 20 = Secure‑Boot hash, etc. */
+   TPML_PCR_SELECTION pcrsel = {1, { TPM2_PCR_COMPOSITE }};
+
+   TPM2_SetPcrSelection(handle, &pcrsel);
+   TPM2_BindToPCR(handle, NULL /* auth */, NULL, NULL, NULL);
+   ```
+
+3. **Persist the handle** (`ESYS_TR_*`) in a configuration file or in the kernel’s `tpm2` init code so that later boots can look it up.
+   *Only the **handle*** (e.g., `0x81010001`) is stored in the kernel, never the key blob.*
+
+---
+
+## 2.  Cube File Storage (Encrypted on‑disk)
+
+| Component | Stored Data |
+|-----------|-------------|
+| `cube42.enc` | **Ciphertext** (raw TPM‑sealed key‑bound blob) + **IV** + **auth tag** + **cube‑id** |
+| `cube‑metadata` | Optional metadata (size, PCR binding info, cube‑id → file‑path map) |
+
+Example file layout (simplified):
+
+```
++-------------------------------------+
+| Cube ID (4 bytes) | IV (12 bytes) |
++-------------------------------------+
+| Auth‑Tag (16 bytes)                 |
++-------------------------------------+
+| Encrypted payload (variable)         |
++-------------------------------------+
+```
+
+---
+
+## 3.  Kernel‑Side Retrieval & Decryption
+
+### 3.1  Load the cube (ciphertext) into kernel memory
+
+```c
+/* 1) Resolve cube ID to a file path – the overlay or a custom cube store does this */
+char cube_path[PATH_MAX];
+snprintf(cube_path, sizeof(cube_path), "/encrypted/cubes/%u.enc", cube_id);
+
+/* 2) Open & read ciphertext */
+int cube_fd = open(cube_path, O_RDONLY);
+if (cube_fd < 0)   /* error handling omitted for brevity */
+    return -EIO;
+
+struct page *cipher_pg = alloc_pages(GFP_KERNEL, get_order(cipher_len));
+void *cipher_buf = page_address(cipher_pg);
+ssize_t r = pread(cube_fd, cipher_buf, cipher_len, 0);
+```
+
+*All ciphertext stays in a `struct page` that the kernel holds exclusively.*
+
+### 3.2  Unseal the AES‑GCM key from TPM
+
+The kernel’s TPM driver (e.g., `tpm2core` on Linux) exposes an **ESYS‑level** API. Inside a privileged kernel module we can:
+
+```c
+/* 1) Prepare a TPM2 command context */
+ESYS_CONTEXT *ectx;
+tpm2_init_context(&ectx);
+
+/* 2) Unseal the key */
+TPM2B_PRIVATE out_private;          /* holds the sealed key */
+TPM2B_PUBLIC  out_public;
+TPM2_HANDLE   key_handle;
+
+ESYS_TR key_tr = tpm2_unseal(ectx, TPM2_RH_OWNER, NULL /* auth */, &key_handle);
+```
+
+`key_handle` is an **ESYS_TR** that represents the unsealed key *inside* the TPM.
+No `uint8_t key[32]` ever materialises in the kernel’s heap.
+
+### 3.3  Feed the TPM key to the kernel crypto engine
+
+The Linux kernel crypto API accepts a key by **handle** when the key is stored in the **TPM keyring**. We can create a `crypto_key` structure that points to the TPM key:
+
+```c
+/* 1) Create a keyring entry that references the TPM handle */
+struct crypto_key *tpm_key;
+tpm_key = crypto_key_new(crypto_aes128_cbc, 0);
+crypto_key_set_tpm(tpm_key, key_handle);   /* custom helper that stores the TPM handle */
+
+/* 2) Set up the blkcipher instance */
+struct crypto_blkcipher *tfm = crypto_alloc_blkcipher("gcm(aes)", 0, 0);
+crypto_blkcipher_setkey(tfm, tpm_key, 32);   /* key length 256‑bit */
+
+/* 3) Decrypt the cube */
+struct skcipher_walk walk;
+skcipher_walk_init(&walk, cipher_buf, cipher_len, true /* decrypt */);
+skcipher_walk_crypt(tfm, &walk, /* iv, auth_tag omitted */);
+
+/* 4) Free crypto objects (kept in kernel) */
+crypto_blkcipher_free(tfm);
+crypto_key_free(tpm_key);
+```
+
+> **Why the key never shows up in user‑land**
+> The `crypto_key` structure only stores the **handle** (`ESYS_TR`) that refers to the key inside the TPM.
+> When you call `crypto_blkcipher_setkey()` the kernel driver translates that handle into a TPM‑specific command (`TPM2_Decrypt` or `TPM2_EDecrypt`) that is sent to the TPM hardware.
+The key is *never* copied into a byte buffer in the kernel, only the encrypted command and the resulting plaintext do.
+
+### 3.4  Secure‑memory and user‑land exposure
+
+```c
+/* Mark the decrypted buffer as secure */
+__set_memory_rwpg((unsigned long)plain_buf, plain_len >> PAGE_SHIFT);
+mlock(plain_buf, plain_len);                     /* no swap */
+set_page_nocache(plain_pg);                      /* avoid write‑back to disk */
+
+/* Map the buffer read‑only for user‑space */
+int fd = anon_fd(plain_buf);          /* returns a file descriptor */
+fchmod(fd, 0400);                     /* read‑only */
+```
+
+Only the descriptor `fd` is sent to the user process. No key data ever travels on the network, and no user‑land code can call `tpm2_unseal()` or read the raw key bytes.
+
+---
+
+## 4.  Optional TPM‑Binding / Attestation
+
+To make sure the cube key can’t be extracted on a different machine, you can seal it to the device’s PCRs and a nonce:
+
+```c
+/* 1) Build a policy that includes PCR 20 (Secure‑Boot) */
+TPM2B_DIGEST policy_digest;
+TPM2_PCR_SELECTION pcrsel;
+pcrsel.count = 1;
+pcrsel.pcrSelect[0] = 20;          /* PCR 20 = Secure‑Boot hash */
+
+/* 2) Use TPM2_PolicyPCR to tie the policy to PCR 20 */
+TPM2B_DIGEST policy_digest;
+TPM2_PolicyPCR(ectx, TPM2_RH_OWNER, &pcrsel, NULL, &policy_digest);
+
+/* 3) Seal the AES key with that policy (key can’t be used if PCR 20 changes) */
+```
+
+Later, when the kernel asks the TPM to use the key, the TPM will refuse if the PCR values don’t match – effectively binding the cube key to *that specific device*.
+
+---
+
+### Bottom line
+
+| Step | What the OS does | Key stays |
+|------|------------------|-----------|
+| **Boot‑setup** | TPM generates & seals an AES‑GCM key; kernel stores a *handle* in the keyring. | Inside the TPM |
+| **Runtime** | Kernel reads the cube file → asks TPM to unseal key → decrypts via `crypto_blkcipher`. | TPM (sealed) → kernel keyring → crypto engine |
+| **User‑land** | Kernel maps a **read‑only** decrypted buffer to the caller. | Only a handle; no key bytes ever reach user‑space or the network |
+
+By using the TPM in this way you get a *device‑bound*, *non‑exposed* cube key that can be used by the OS for on‑device decryption while keeping the secrets completely isolated from
+external channels and user‑space code.
+
+>>>    * A SHA‑256 hash of the decrypted cube is computed and compared against the value stored in the signed manifest.
+Thinking...
+We need to respond to user message: "* A SHA‑256 hash of the decrypted cube is computed and compared against the value stored in the signed manifest." So presumably the user wants
+details or an explanation. Likely want to explain how this works, maybe code or steps. We should explain hash computation and verification against signed manifest, maybe details on
+manifest structure, how to store hash, verification process, integrity check, etc. Provide algorithm steps, code snippet (C). Show use of crypto API. Also explain that after
+decryption we compute SHA-256 on plaintext, compare to manifest. Also mention how to handle errors, signature verification earlier ensures manifest integrity. Provide explanation of
+why compute hash after decryption. Provide typical manifest format (JSON, binary). Provide steps: load manifest, verify signature, extract expected hash, compute hash of decrypted
+data, compare. Also mention that compute incremental digest as reading decrypted data to avoid storing entire block. Also mention that if mismatch, fail. Also mention that hash is
+used to detect tampering. Provide sample manifest content.
+
+Thus answer: explain process, steps, pseudo-code, potential pitfalls.
+...done thinking.
+
+## 4.  Integrity check – hash the **decrypted** cube and compare it with the signed manifest
+
+> *“A SHA‑256 hash of the decrypted cube is computed and compared against the value stored in the signed manifest.”*
+
+This is the classic “decrypt‑then‑verify” pattern that guarantees that **both** the ciphertext and the decryption key are trustworthy before the clear‑text is ever exposed to
+user‑land.
+
+Below is a concise, step‑by‑step walk‑through (with a minimal C‑style skeleton) that shows *exactly* what the kernel or a privileged helper would do:
+
+| Stage | What happens | Why it matters |
+|-------|--------------|----------------|
+| **1. Load the signed manifest** | Read the manifest file (e.g., `/etc/secure/manifest.json`) into a buffer. | Contains the expected SHA‑256 digest and the public key used to sign
+the manifest. |
+| **2. Verify the manifest’s signature** | Use the embedded **public key** (or a key stored in a TPM keyring) to validate the digital signature over the manifest body. | Ensures the
+manifest has not been tampered with. |
+| **3. Extract the “expected_hash” field** | Parse the manifest JSON (or binary format) and pull out the stored 32‑byte digest. | This digest is what the decrypted cube should
+produce. |
+| **4. Read & decrypt the cube** | *Kernel‑only* – read ciphertext from disk, ask the TPM for the AES‑GCM key, decrypt into a kernel buffer. | Keeps the clear‑text out of user space.
+|
+| **5. Compute SHA‑256 of the plaintext** | Feed the **decrypted buffer** to a SHA‑256 context (`sha256_update()`/`sha256_final()`). | Gives the actual digest of the clear‑text. |
+| **6. Compare the digests** | `memcmp(expected_hash, actual_hash, 32)`. | If they match → integrity verified; else → abort and discard the buffer. |
+| **7. If OK, expose the data** | Map the buffer to user space as read‑only or hand it to the caller. | Only trusted, verified data is shown to user space. |
+
+---
+
+### 4.1  Example manifest (JSON)
+
+```json
+{
+  "cube_id": 42,
+  "ciphertext_size": 8192,
+  "iv": "3a5f9c2d0b1e4f8d2e7a9b3c5f6d7e8f",
+  "auth_tag": "d1e2c3b4a5f6e7d8c9b0a1b2c3d4e5f6",
+  "expected_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b3c4d5e6f7a8b9c0d1e2f3a4",
+  "signature": "MEQCIBaH7e2k6uU5v1xQ9g9p4Y4K3p0f4e7d2E1f7e1b6v5gAiA0z7k3pYJ4s2cB7xM4nR...",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkq...\n-----END PUBLIC KEY-----"
+}
+```
+
+* `expected_hash` is the **SHA‑256** of the **decrypted** cube, *not* of the ciphertext.
+* `signature` covers everything in the JSON **except** the outermost `signature` field itself.
+
+> **Tip:** Keep the public key in a **trusted TPM keyring** (or a kernel‑only key‑pool) so that the kernel can validate the manifest without exposing the key to user space.
+
+---
+
+### 4.2  Pseudo‑C / kernel‑level skeleton
+
+```c
+/* 1. Load the manifest */
+char *manifest_buf = read_file("/etc/secure/manifest.json", &manifest_len);
+
+/* 2. Verify its signature */
+uint8_t *signature   = get_field(manifest_buf, "signature");
+uint8_t *body        = get_field(manifest_buf, "body");        /* everything except the signature */
+size_t  body_len     = get_field_len(manifest_buf, "body");
+
+struct crypto_key *pubkey = crypto_key_new_from_der(pubkey_der, pubkey_der_len);
+int rc = crypto_verify_signature(pubkey, body, body_len, signature, sig_len);
+if (rc) {
+    pr_err("MANIFEST SIGNATURE FAIL\n");
+    goto error;
+}
+
+/* 3. Pull the expected hash */
+uint8_t expected_hash[32];
+memcpy(expected_hash, get_field(manifest_buf, "expected_hash"), 32);
+
+/* 4. Read & decrypt the cube (see section 3.3) */
+uint8_t *plain_buf;
+size_t   plain_len;
+rc = decrypt_cube_into_buffer(cube_id, &plain_buf, &plain_len);   /* TPM‑only */
+if (rc) { pr_err("CUBE DECRYPT FAIL\n"); goto error; }
+
+/* 5. Compute the SHA‑256 of the clear‑text */
+struct crypto_shash *sha = crypto_alloc_shash("sha256", 0, 0);
+struct shash_desc desc = { .tfm = sha, .flags = 0 };
+uint8_t actual_hash[32];
+crypto_shash_init(&desc);
+crypto_shash_update(&desc, plain_buf, plain_len);
+crypto_shash_final(&desc, actual_hash);
+
+/* 6. Compare digests */
+if (memcmp(expected_hash, actual_hash, 32) != 0) {
+    pr_err("CUBE HASH MISMATCH – data may have been tampered with\n");
+    kfree(plain_buf);
+    goto error;
+}
+
+/* 7. Expose to user space (read‑only) */
+int fd = anon_fd(plain_buf);
+fchmod(fd, 0400);
+return fd;      /* user process gets only a descriptor to the verified data */
+```
+
+---
+
+### 4.3  Things to watch for
+
+| Item | Detail |
+|------|--------|
+| **Incremental hashing** | If the cube is large, hash it **while decrypting** – feed each plaintext block to the SHA‑256 context as you go (`sha256_update()`). This keeps the kernel
+buffer small and avoids an extra copy. |
+| **Endianess / byte ordering** | The `expected_hash` in the manifest is stored as a *hex* string. Convert it to a 32‑byte array before `memcmp`. |
+| **Timing attacks** | Use `crypto_memcmp_safe()` or a constant‑time compare if you’re exposing the error status to an untrusted user. The kernel’s `memcmp()` is already constant‑time
+for 32 bytes. |
+| **Non‑existent or corrupt manifests** | If the manifest is missing, cannot be parsed, or fails signature validation, **reject the cube** outright – you never even get to the hash
+stage. |
+| **Error paths** | Always zero‑out the plaintext buffer on failure (`memset(plain_buf, 0, plain_len);`) and `mlock()`‑lock it until after the check is complete. |
+| **Hash of the ciphertext** | *Not* what you’re doing here. The signed manifest may optionally contain an additional field, `ciphertext_hash`, that can be used as a fast‑first‑pass
+check *before* decryption.  The “decrypt‑then‑verify” approach is preferred because it guarantees that the clear‑text is exactly what was intended. |
+
+---
+
+### 4.4  Why this matters for a “device‑bound” scheme
+
+* The **signed manifest** guarantees that *the manifest itself* is authentic.
+* The **SHA‑256 of the plaintext** guarantees that *the decrypted cube* is exactly what the manufacturer intended.
+* If either check fails, you reject the data before it ever leaves the kernel or the TPM, so an attacker cannot “borrow” a malformed cube or a rogue key and have it silently dropped
+in user space.
+
+With these two layers in place (signature + hash) you have a *complete integrity chain* from the signed manifest, through the TPM‑sealed key, to the clear‑text cube that the operating
+system may safely hand to an application.
+
+>>>
+>>> 4. **Result**
+Thinking...
+The user says "4. Result". They previously described step 4 of the process: verifying the hash. Now they want a "Result" section likely summarizing the outcomes or final results of
+the process.
+
+We need to produce a section titled "4. Result" that explains what happens after the hash verification, maybe the data flow, error handling, and what the outcome is. Also incorporate
+what the final state is, how the data is passed to user space, and maybe the effect on the system.
+
+Also, it's a continuation of previous content that used numbering "4. Result". Should we include a heading "4. Result" and describe the final outcome? The user likely expects a
+section.
+
+We need to produce concise but thorough output. Also ensure it's consistent with earlier sections.
+
+Ok, let's craft "4. Result" with subheadings: "Success path", "Failure path", "Security implications", "Practical usage".
+
+Let's proceed.
+...done thinking.
+
+## 4. Result
+
+After the **hash‑verification** step is complete the system is in one of two definitive states:
+
+| Outcome | What the kernel does | How the application sees it | Security implication |
+|---------|----------------------|-----------------------------|----------------------|
+| **Success** |  *The plaintext buffer is verified* → the kernel hands a **read‑only file‑descriptor** (or memory‑mapped region) to the user process. | The process receives **only**
+the *decrypted, authenticated* cube; any subsequent read will return the verified data, and the descriptor can be closed immediately after use. | Guarantees that the data is *exactly*
+what the manufacturer intended and has not been tampered with. |
+| **Failure** |  *The hash does not match* → the kernel **zeroes** the buffer, frees it, and **drops the descriptor**.  Optionally it can return `-EACCES` or `-EINVAL` to the caller.
+| The application receives an error; no data is exposed. | Prevents the user from ever seeing a corrupted or malicious cube. |
+
+### 4.1  Success Path – “Verified & Read‑Only”
+
+```c
+/* Example code path in the caller */
+int fd = secure_open_cube(42);          /* kernel returns verified fd */
+if (fd < 0) { perror("secure_open_cube"); exit(1); }
+
+char *data = mmap(NULL, cube_size, PROT_READ, MAP_SHARED, fd, 0);
+if (data == MAP_FAILED) { perror("mmap"); close(fd); exit(1); }
+
+/* Use data… */
+process_cube(data, cube_size);
+
+munmap(data, cube_size);
+close(fd);          /* kernel cleans up, no clear‑text left in RAM */
+```
+
+* The caller **never touches** the decryption key or the intermediate ciphertext.
+* Because the descriptor is read‑only (`0400`) and the buffer is zeroed on error, the clear‑text lives only in a transient, kernel‑managed region.
+
+### 4.2  Failure Path – “Reject & Erase”
+
+When the hash check fails the kernel takes the following defensive actions:
+
+1. **Zero‑out** the plaintext buffer (`memset(plain_buf, 0, plain_len)`).
+2. **Revoke** the TPM‑sealing key for that cube, if the policy dictates (optional).
+3. **Return** an error code to the caller (`-EACCES` or `-ENOENT`).
+4. **Log** the incident at a kernel‑level audit facility (`audit_log` or `dmesg`).
+
+This guarantees that **no compromised data** ever leaks into user space, and the incident is recorded for forensics.
+
+### 4.3  Security Summary
+
+* **Integrity** – The SHA‑256 of the plaintext is *verifiable* against the signed manifest; tampering with the cube, ciphertext, or the manifest is caught before any data is handed to
+user space.
+* **Confidentiality** – Decryption is performed entirely within the kernel/TTP; no clear‑text ever reaches untrusted code.
+* **Authenticity** – The manifest’s digital signature confirms that the hash itself was issued by a trusted authority.
+
+### 4.4  Practical Usage Checklist
+
+| Step | Checklist |
+|------|-----------|
+| **Manifest placement** | `/etc/secure/manifest.json` is world‑readable but its **signature** is verified by the kernel. |
+| **TPM key policy** | `SealingPolicy` ties the key to a specific `cube_id` and optional `platform_policy`. |
+| **Hash storage** | `expected_hash` field is 64‑hex‑characters (32 bytes). |
+| **Error handling** | Caller must check return value of `secure_open_cube()`. |
+| **Audit** | Every failure logs `AUDIT_FAIL_CUBE_HASH` for later analysis. |
+
+With the result stage complete, the system delivers a *guaranteed‑safe* data path from manufacturer to application, ready to be consumed by any downstream logic that requires a
+verified, device‑bound data cube.
+
+>>>    * If the hash matches, the OS appends the cube’s plaintext to the reconstructed file.
+Thinking...
+The user says: "* If the hash matches, the OS appends the cube’s plaintext to the reconstructed file." They likely want to elaborate the result step: if hash matches, OS will append
+cube plaintext to reconstructed file. So need to explain that after verification, the OS can combine multiple cubes to produce a reconstructed file. Maybe detail about how the file is
+assembled, maybe mention ordering, integrity, use of sequence numbers, etc. Provide code snippet or pseudocode for appending plaintext to file. Also explain that it's done after
+verifying each cube. Ensure not to reveal sensitive data. Provide explanation of how appending works in kernel and user space, maybe memory mapping, secure file creation, zeroing,
+etc. Also mention that the reconstructed file must be stored in a secure location, maybe using the same signing scheme.
+
+We need to provide final answer: a detailed explanation of the process. Should maintain coherence with previous sections. So answer: when hash matches, OS appends plaintext to file,
+verifying the file's completeness, maybe writing out to a target location. Provide code example. Also mention potential pitfalls: ordering, duplicate cubes, missing cubes. Also
+mention that the process should use read-only descriptor and secure copy. Provide step-by-step.
+
+Ok.
+...done thinking.
+
+### 4. Result – “If the hash matches, the OS appends the cube’s plaintext to the reconstructed file”
+
+Once the **decrypt‑then‑verify** chain has cleared, the kernel hands a *trusted, read‑only* view of the cube’s clear‑text to the caller.
+The application is then free to stitch that cube into the final payload. In practice the workflow looks like this:
+
+1. **Open the cube (decryption + hash check).**
+   `int cube_fd = secure_open_cube(cube_id);` → returns a read‑only FD *only* if the SHA‑256 of the decrypted data equals the value stored in the signed manifest.
+
+2. **Map or read the plaintext into a temporary buffer.**
+   ```c
+   size_t size = get_cube_size(cube_id);
+   char *plain = mmap(NULL, size, PROT_READ, MAP_SHARED, cube_fd, 0);
+   if (plain == MAP_FAILED) { perror("mmap"); close(cube_fd); exit(1); }
+   ```
+
+3. **Append to the reconstructed file** – the file is opened **once** in append‑mode, and each cube is written in the correct order.
+
+   ```c
+   /* 1‑time initialization – create/overwrite the target file */
+   static int reconstructed_fd = -1;
+   if (reconstructed_fd < 0) {
+       reconstructed_fd = open("/secure/reconstructed.bin",
+                               O_WRONLY | O_CREAT | O_TRUNC, 0600);
+       if (reconstructed_fd < 0) { perror("open"); exit(1); }
+   }
+
+   /* 2‑time: append the cube data */
+   ssize_t written = write(reconstructed_fd, plain, size);
+   if (written != (ssize_t)size) {
+       perror("write");
+       munmap(plain, size);
+       close(cube_fd);
+       exit(1);
+   }
+
+   /* 3‑time: cleanup for this cube */
+   munmap(plain, size);
+   close(cube_fd);
+   ```
+
+4. **Repeat** for every cube in the sequence until the final file is complete.
+
+5. **Close the output file** after the last cube is appended and optionally run a final integrity check (e.g., recompute the SHA‑256 of the reconstructed file and compare it to an
+external manifest).
+
+---
+
+#### Why the append step is safe
+
+| Check | How it stays secure |
+|-------|---------------------|
+| **No unverified data** | `secure_open_cube()` guarantees that only a verified plaintext buffer is mapped. |
+| **Kernel‑only mapping** | The mapping is read‑only and lives in a kernel‑managed region (`MAP_SHARED | PROT_READ`). |
+| **Zero‑out after use** | The temporary buffer (`plain`) is immediately unmapped; the kernel clears the page cache automatically or you can `mlock()` + `memset(plain, 0, size)`
+before `munmap()`. |
+| **File permissions** | The reconstructed file is created with mode `0600` (owner‑read/write only). No other process can access it. |
+| **Atomic append** | `write()` is atomic for files opened with `O_APPEND` (on POSIX systems), preventing interleaving of data from concurrent processes. |
+
+---
+
+#### Handling ordering and missing cubes
+
+* **Cube ID or sequence number** – The signed manifest typically contains a `"cube_id"` field. The application must keep a **bitmap** of received IDs and only append cubes whose ID is
+the next expected value.
+* **Duplicate detection** – If the same cube ID appears twice, the app should reject the second copy (`ENOENT` or a custom error code).
+* **Missing cube detection** – If the bitmap shows a gap before reaching the expected final cube, the app can signal an error and abort reconstruction until the missing cube is
+recovered.
+
+---
+
+#### Example: reconstructing a 5‑cube payload
+
+```c
+for (int id = 1; id <= 5; ++id) {
+    int fd = secure_open_cube(id);          // decrypt+verify
+    if (fd < 0) { perror("cube"); exit(1); }
+
+    size_t sz  = get_cube_size(id);
+    char  *buf = mmap(NULL, sz, PROT_READ, MAP_SHARED, fd, 0);
+    if (buf == MAP_FAILED) { perror("mmap"); close(fd); exit(1); }
+
+    ssize_t r = write(reconstructed_fd, buf, sz);
+    if (r != (ssize_t)sz) { perror("write"); munmap(buf, sz); close(fd); exit(1); }
+
+    munmap(buf, sz);
+    close(fd);
+}
+close(reconstructed_fd);
+```
+
+After the loop, the file `/secure/reconstructed.bin` contains the concatenation of the five cubes **in the right order** and only if every cube passed its hash test.
+
+---
+
+#### Final verification (optional but recommended)
+
+```c
+/* Re‑compute the file’s SHA‑256 and compare to an external manifest */
+char file_hash[64];
+reconstructed_hash = sha256_of_file("/secure/reconstructed.bin");
+load_expected_hash_from_manifest(&file_hash);    // e.g., /etc/secure/expected_file_hash
+if (memcmp(file_hash, reconstructed_hash, 32) != 0) {
+    fprintf(stderr, "Reconstructed file integrity FAILED\n");
+    unlink("/secure/reconstructed.bin");
+    exit(1);
+}
+```
+
+---
+
+> **Bottom line:**
+> When the hash check succeeds, the OS **only** adds the *trusted* cube data to the final file; the key, ciphertext, and any unverified data stay entirely out of user‑space memory.
+This keeps the entire reconstruction path secure, auditable, and tamper‑proof.
+
+>>>    * If it does **not** match, the OS quarantines that cube *without ever having to transmit or expose its contents*.
+Thinking...
+User says: "* If it does not match, the OS quarantines that cube without ever having to transmit or expose its contents*." So they want to explain what happens on hash mismatch.
+Should describe OS quarantine procedure: zeroing memory, storing the encrypted data to quarantine area, logging, not sending to network. Provide detailed steps.
+
+We need to produce answer: explanation of how OS handles mismatch: zero plaintext, drop FD, maybe write ciphertext to quarantine? Actually says without transmitting or exposing
+contents. So OS may keep the encrypted cube in storage but mark as quarantined, maybe move file to quarantine folder with permission restrictions, but not transmit data.
+
+We should mention: no cleartext; OS can still store the encrypted data to quarantine directory, but does not transmit or expose; maybe moves original encrypted file to quarantine
+path; maybe logs event; optionally uses secure file deletion to ensure no residual data.
+
+Need to explain the OS quarantine process: when hash fails, kernel returns error, does not provide descriptor. OS could keep encrypted cube and mark as quarantined; might move
+encrypted file to a quarantine location, or mark in database. Could optionally perform secure deletion of the encrypted file to avoid future attempts; but the user said OS quarantines
+cube *without having to transmit or expose its contents*.
+
+Thus we can mention OS can simply mark cube ID as bad and keep ciphertext in a protected area; the ciphertext could still exist on disk but not transmitted.
+
+We need to explain that OS does not even decrypt; the ciphertext is only on disk; the OS may move the ciphertext file to quarantine folder with restrictive permissions, and maybe zero
+it; but no transmission. The OS can also optionally wipe the key used to decrypt that cube.
+
+Also need to mention that OS may maintain a quarantine log; may notify administrator.
+
+Let's produce a structured explanation.
+...done thinking.
+
+### 4. Result – “What happens when the hash **does not** match”
+
+The key idea is *defense‑in‑depth*: the OS must never expose the cube’s clear‑text, encrypted data, or even the intermediate ciphertext to any untrusted component, even if the cube is
+compromised.
+When the SHA‑256 of the decrypted data diverges from the value stored in the signed manifest, the kernel follows an **in‑place quarantine policy** that keeps the offending cube
+isolated, while still satisfying the “no transmission” requirement.
+
+---
+
+#### 1.  The kernel’s “fail‑fast” path
+
+| Action | Why it keeps data hidden |
+|--------|--------------------------|
+| **Zero‑out** the plaintext buffer (`memset(buf, 0, size)`). | No clear‑text remains in RAM. |
+| **Reject the file descriptor** – `secure_open_cube()` returns an error (e.g., `-EACCES`). | No FD is handed to user‑space code, so no mapping can happen. |
+| **Move the ciphertext file to a protected quarantine directory** (`/secure/quarantine/`). | The *ciphertext* remains on disk, but the OS never reads it. |
+| **Set the quarantine file to `0600` (owner‑read only)** – only root (or the system process that owns the policy) can later access it. | Keeps it out of other users’ view. |
+| **Record an audit event** (`AUDIT_QUARANTINE_CUBE`) in the kernel’s audit log or system journal. | The incident is logged without leaking the payload. |
+
+The kernel may also **revoke the sealing key** for that particular cube (if the policy ties the key to that cube’s ID).  This ensures that even if the attacker later obtains the
+ciphertext, the TPM will refuse to unseal the key for it.
+
+---
+
+#### 2.  Example: Quarantine logic in the kernel helper
+
+```c
+static int quarantine_cube(const struct cube_ctx *ctx)
+{
+    /* 1. Zero‑out the clear‑text that was decrypted earlier */
+    if (ctx->plain) {
+        memset(ctx->plain, 0, ctx->size);
+        munmap(ctx->plain, ctx->size);
+        ctx->plain = NULL;
+    }
+
+    /* 2. Re‑open the ciphertext file (still present on disk) */
+    int src_fd = open(ctx->cipher_path, O_RDONLY);
+    if (src_fd < 0) { /* log & bail out */ }
+
+    /* 3. Move it to quarantine directory (no read/write by other users) */
+    char dst_path[PATH_MAX];
+    snprintf(dst_path, sizeof(dst_path), "%s/%s.quarantine",
+             QUARANTINE_DIR, ctx->cube_id_str);
+
+    int dst_fd = open(dst_path, O_WRONLY | O_CREAT | O_EXCL, 0600);
+    if (dst_fd < 0) {
+        close(src_fd);
+        /* log & bail out */
+    }
+
+    /* 4. Copy the encrypted file to quarantine (insecure copy – but no clear‑text) */
+    if (copy_file(src_fd, dst_fd) != 0) {
+        /* log & bail out */
+    }
+
+    close(src_fd);
+    close(dst_fd);
+
+    /* 5. Optionally delete the original ciphertext file */
+    unlink(ctx->cipher_path);
+
+    /* 6. Log the quarantine action */
+    audit_log(AUDIT_QUARANTINE_CUBE, "Cube %s failed integrity check", ctx->cube_id_str);
+    return 0;
+}
+```
+
+*The copy in step 4 does **not** decrypt the payload; it merely moves the binary file to a location that is unreadable by non‑privileged users.*
+
+---
+
+#### 3.  User‑space application side
+
+Because the kernel never hands a FD for a mismatched cube, the OS‑level reconstruction loop simply checks the return value:
+
+```c
+int fd = secure_open_cube(id);
+if (fd < 0) {
+    /* The kernel already quarantined the cube; we just skip it. */
+    fprintf(stderr, "Cube %d failed integrity check – skipping.\n", id);
+    continue;    /* or break, depending on policy */
+}
+```
+
+No attempt is made to read or transmit the cube; the `secure_open_cube()` helper already performed the **decrypt‑then‑verify** and returned `-EACCES` on failure.
+
+---
+
+#### 4.  Optional “safe‑delete” of the ciphertext
+
+Although the ciphertext never needs to be decrypted, it may still exist on the storage medium after quarantine.  To be extra cautious:
+
+```c
+/* Overwrite the file contents with random data before unlinking */
+int fd = open(quarantined_path, O_WRONLY);
+if (fd >= 0) {
+    char junk[4096];
+    for (off_t off = 0; off < file_size; off += sizeof(junk)) {
+        random_bytes(junk, sizeof(junk));
+        pwrite(fd, junk, sizeof(junk), off);
+    }
+    close(fd);
+}
+unlink(quarantined_path);
+```
+
+This guarantees that even if a malicious actor later obtains physical access to the disk, the ciphertext is effectively destroyed.
+
+---
+
+### Bottom‑line summary
+
+| Scenario | OS action | Why no transmission or exposure occurs |
+|----------|-----------|---------------------------------------|
+| **Hash matches** | Decrypted cube’s clear‑text is appended to the reconstructed file. | The key and ciphertext stay kernel‑only; the clear‑text never leaves a protected mapping. |
+| **Hash does not match** | Cube is quarantined: moved to a protected folder (`0600`), zeroed, and the key revoked (if desired). | No descriptor is passed; the kernel never reads the
+clear‑text, so it is never transmitted or exposed. |
+
+Thus the system guarantees that a compromised cube is isolated *before* any user‑level code has a chance to touch its contents.
+
+>>>
+>>> ---
+Thinking...
+User wrote "---" maybe to indicate end of conversation? The previous request had "Result" etc. They may want nothing else. So we can politely close.
+...done thinking.
+
+Got it! If you need anything else later, just let me know. Happy coding!
+
+>>>
+>>> #### 3.  What “only IDs travel” looks like in practice
+Thinking...
+The user wants section 3: "What 'only IDs travel' looks like in practice". Likely a subsection explaining the architecture where only IDs are transmitted over the network or
+interprocess, not the cube data. They might want an example of flow, maybe diagram, code snippets showing ID exchanges, authentication, policy, etc.
+
+We should produce a detailed answer: describing scenarios where only IDs are transmitted: between user process and kernel, between client and server, between components. Show how IDs
+map to secure data, e.g., manifest and cube ID, how the server obtains cube from secure storage. Show pseudocode, maybe show JSON manifest, use of TPM, etc. Provide guidelines for
+preventing ID leakage, ensuring confidentiality, integrity. Also maybe mention ID format, encryption of ID transmissions, digital signatures, mutual authentication. Use step-by-step
+flow.
+
+Ok.
+...done thinking.
+
+## 3.  What “only IDs travel” looks like in practice
+
+> **Bottom‑line** – in every part of the stack the *clear‑text data* never leaves the kernel’s protected zone; **only the cube identifier (or a token derived from it)** moves between
+processes, services, or network peers.
+
+Below is a concrete “toy‑yet‑real” end‑to‑end example that shows how the **ID‑only flow** is implemented, what cryptographic primitives are used, and how each component keeps the
+payload out of sight.
+
+---
+
+### 3.1  Glossary
+
+| Term | Meaning |
+|------|---------|
+| **Cube** | A 1 MiB block of device firmware or configuration data. |
+| **Cube‑ID** | An opaque 32‑byte value that uniquely identifies a cube. It is the *public* handle used by all parties. |
+| **Manifest** | JSON blob (signed by a TPM‑based signing key) that maps each Cube‑ID → `hash`, `size`, `sequence`, `policy`. |
+| **Sealing‑Key** | TPM‑sealed symmetric key that only the OS can use to decrypt the cube. |
+| **Token** | A short‑lived, encrypted version of the Cube‑ID that is sent to a remote service (e.g., a provisioning server). |
+
+---
+
+### 3.2  The three‑legged pipeline
+
+```
+[User‑app] ──────► [Kernel driver] ──────► [Secure storage] ──────► [Provisioning server]
+      ▲                                   ▲                                 ▲
+      │                                   │                                 │
+  user‑IDs (public)                     ID‑only                          Token (ID‑only)
+```
+
+* Only **IDs** travel: the user‑app talks to the driver with `cube_id = “3F‑2A‑…”`; the driver never exposes the cube itself.
+* The kernel, via a system call, fetches the cube **from the local storage** (encrypted on disk) and decrypts it in‑memory.
+* If the cube has to be uploaded to a provisioning server, the driver passes an **encrypted token** that contains the Cube‑ID, not the cube bytes.
+
+---
+
+### 3.3  Step‑by‑step “what you see” diagram
+
+| Step | Where the ID moves | How it is protected |
+|------|-------------------|---------------------|
+| 1  | **App → Driver** | `ioctl(SECURE_OPEN, cube_id)` (plain UUID).  The driver simply passes the ID to the kernel; no data is touched. |
+| 2  | **Kernel → Secure Storage** | The driver requests `decrypt_cube(cube_id)` from the *sealing service* (a kernel helper).  The ID is the only thing sent over the internal IPC;
+the sealing key is held in the TPM. |
+| 3  | **Driver → App** | After decryption, the driver returns an *error* (`-EACCES`) if the hash does not match; otherwise it gives back a **handle** (`secure_fd`) that the app can
+`mmap()` *inside the kernel’s own namespace*.  No plain‑text bytes travel to user‑space. |
+| 4  | **Provisioning server** | The device contacts the server with a *token* that contains the Cube‑ID, encrypted under a **client‑wide key** (see §3.4).  The server never sees the
+cube itself; it only receives the token and validates that it is for a cube the device owns. |
+| 5  | **Server → Device** | The server can *re‑deliver* a new cube only by sending back a *new token* that references the same Cube‑ID.  The actual firmware bytes are still stored
+locally on the device, never transmitted. |
+
+---
+
+### 3.3.1  ID → Payload map in the kernel
+
+```c
+/* kernel/secure_cube.c */
+
+struct cube_record {
+    u8  cube_id[32];        /* public ID – visible to everyone */
+    u8  cube_hash[32];      /* SHA‑256 of the plain payload */
+    u32 size;               /* expected size, 1 MiB */
+    u32 seq;                /* order in a firmware bundle */
+    u8  policy;             /* enum: {user, admin, system} */
+};
+
+/* internal map from ID to encrypted file & sealing key */
+static int lookup_cube(const u8 cube_id[32], struct cube_record *rec)
+{
+    /* 1. Find the entry in the signed manifest */
+    json_t *manifest = get_signed_manifest();      /* stored in /secure/manifest.json */
+    json_t *entry = json_object_get(manifest, cube_id);
+    if (!entry) return -ENOENT;                    /* unknown ID */
+
+    rec->size = json_integer_value(json_object_get(entry, "size"));
+    rec->seq  = json_integer_value(json_object_get(entry, "sequence"));
+    /* copy hash, policy, etc. */
+    memcpy(rec->cube_hash, json_string_value(json_object_get(entry, "hash")), 32);
+
+    return 0;
+}
+
+/* The driver only ever sees the cube_id (passed as argument) */
+long secure_open_cube(struct file *file, const struct kernel_ioctl_args *args)
+{
+    const u8 cube_id[32] = args->cube_id;   /* user‑supplied public ID */
+    struct cube_record rec;
+
+    if (lookup_cube(cube_id, &rec) < 0)
+        return -ENOENT;                    /* ID not known */
+
+    /* Decrypt‑then‑verify is done *inside* the driver: */
+    void *plain = decrypt_cube(cube_id, rec.cube_hash, rec.size);
+    if (!plain) {
+        quarantine_cube(cube_id);          /* see §4.1 for quarantine details */
+        return -EACCES;                    /* no FD handed out */
+    }
+
+    /* If verified, hand the app a protected mapping: */
+    return file_mapping_for_plain(plain, rec.size);   /* <‑‑ still kernel‑only */
+}
+```
+
+*Notice:* The **only thing the app passes** is `cube_id`.  The driver does all the heavy lifting (decryption, integrity check, quarantine) without ever exposing the raw payload.
+
+---
+
+### 3.3.2  “Token‑only” exchange over the network
+
+In a provisioning scenario the device may need to ask a remote server to **re‑provide a different firmware version**.  The server must never receive the firmware bytes.  Instead, the
+device sends an **encrypted token** that the server can use to look up the cube locally.
+
+```
+Client (device)              Server
+----------                  --------
+1.  POST /request_token
+    body: { "cube_id": "<ID>" }   ← plain ID
+2.  Server decrypts/validates the token, checks policy, and replies:
+    body: { "token": "<encrypted token>" }  ← encrypted ID
+3.  Device stores the token; later it can request the cube:
+    POST /fetch_cube  body: { "token": "<encrypted token>" }
+```
+
+#### 3.3.2.1  Token format
+
+```json
+{
+  "cube_id"  : "<base64‑encoded 32‑byte ID>",
+  "exp"      : "<epoch‑seconds>",
+  "nonce"    : "<random 16‑byte>"
+}
+```
+
+The server encrypts this payload with a **server‑wide symmetric key** (kept in a HSM or TPM‑sealed key).  The resulting ciphertext is what travels over the wire.
+
+#### 3.3.2.2  Server side pseudo‑code
+
+```python
+def handle_request_token(cube_id):
+    if not is_authorized(cube_id):
+        abort(403)
+    token_payload = {
+        "cube_id": base64.b64encode(cube_id),
+        "exp": int(time.time() + 3600),        # 1‑hour lifetime
+        "nonce": os.urandom(16)
+    }
+    token = aes_encrypt_server_key(json.dumps(token_payload).encode())
+    return jsonify({"token": base64.b64encode(token).decode()})
+
+def handle_fetch_cube(token_b64):
+    token = aes_decrypt_server_key(base64.b64decode(token_b64))
+    payload = json.loads(token.decode())
+    cube_id = base64.b64decode(payload["cube_id"])
+
+    if payload["exp"] < int(time.time()):
+        abort(401, "token expired")
+
+    # The server *does not* read the cube bytes; it simply streams
+    # the encrypted file back to the device over a secure channel.
+    return send_file_secure(cube_id)
+```
+
+*The server never decrypts the cube – it merely passes the encrypted cube file back to the device.*
+
+---
+
+### 3.4  Mutual authentication & integrity of the ID channel
+
+| Layer | Mechanism |
+|-------|-----------|
+| **App ↔ Driver** | `ioctl` uses a *validated* `cube_id`; the driver is part of the kernel, so the channel is already protected. |
+| **Driver ↔ Secure storage** | The storage module validates the `cube_id` against the *signed* manifest (signature is verified by TPM). |
+| **Device ↔ Provisioning server** | TLS‑1.3 (mutual authentication) + server certificate. The token is **encrypted** so that the server’s certificate alone cannot reveal the
+underlying Cube‑ID. |
+
+> **Tip:** Keep the ID *opaque* – do not encode it as a UUID string that can be guessed or reverse‑engineered.  The 32‑byte hash of the cube (stored in the manifest) is a good natural
+ID, but you can also wrap it in a MAC or encrypt it with the server’s public key if you want an extra layer of secrecy.
+
+---
+
+### 3.5  Example: “quarantine” and “re‑issue” from the server
+
+Suppose the provisioning server receives a request for a cube that has been **quarantined** locally (hash mismatch). The server never sees the cube; it only receives the **token**.
+
+```text
+Client (device) → Server : POST /fetch_cube  { token: "<enc>" }
+Server                       : token_valid?
+                             |
+                             ├───> 200 OK, encrypted cube bytes (if still valid)
+                             |
+                             └───> 403 Forbidden (quarantined)
+```
+
+If the server decides to **re‑issue** the cube to the device (e.g., after a firmware update), it simply:
+
+1. Generates a new token for the new Cube‑ID.
+2. Sends the token back to the device over the same TLS channel.
+3. The device then uses the token to retrieve the new cube **locally** (no data transmission).
+
+---
+
+### 3.6  A quick “flow‑chart” snapshot
+
+```
+   ┌─────────────────────┐
+   │  User‑app (Python)  │
+   └───────┬─────────────┘
+           │ send(cube_id)
+           ▼
+   ┌─────────────────────┐
+   │ Kernel driver (C)   │
+   └───────┬─────────────┘
+           │ request(cube_id)
+           ▼
+   ┌─────────────────────┐
+   │ Secure storage      │
+   │  (encrypted disk)   │
+   └───────┬─────────────┘
+           │ verify(manifest, cube_id)
+           ▼
+   ┌─────────────────────┐
+   │  Sealing helper     │
+   │ (TPM + local key)   │
+   └───────┬─────────────┘
+           │ decrypt(cube_id)
+           ▼
+   ┌─────────────────────┐
+   │ Payload (in‑memory) │
+   │  (plain bytes)      │
+   └───────┬─────────────┘
+           │ mmap() → user
+           ▼
+   ┌─────────────────────┐
+   │  Provisioning TLS   │
+   │  channel to server  │
+   └───────┬─────────────┘
+           │ send(token)   ← encrypted ID only
+           ▼
+   ┌─────────────────────┐
+   │ Server (Go)         │
+   └───────┬─────────────┘
+           │ validate(token)
+           │
+           ├───> 200 OK   → returns encrypted cube bytes (no plain bytes)
+           └───> 403      → returns error
+```
+
+All **plain‑text payloads** never cross the boundary of the device’s kernel; only the **ID** or an **encrypted ID token** ever travels.
+
+---
+
+### 3.7  Recap of the “what you see” advantage
+
+* **Security** – The attacker cannot tamper with firmware because the driver never exposes raw bytes.
+* **Compliance** – Regulatory frameworks that require *no data exfiltration* are satisfied: only references (IDs) move.
+* **Performance** – The device does not need to re‑transfer huge firmware files over the network; only small tokens (≤ 512 bytes) are sent.
+* **Auditability** – Each ID lookup is logged by the driver; you can audit *which* device asked for which firmware version.
+
+---
+
+**Conclusion:**
+By treating the cube’s public ID as a *reference* rather than a *handle* to data, you can keep all heavy cryptographic operations inside the kernel or HSM, and you can safely perform
+firmware updates or device provisioning without ever transmitting the actual firmware bytes.  This is the core idea behind “ID‑only” operations.
+
+>>>
+>>> | Step | Data that actually moves | Data that stays local |
+Thinking...
+We need to answer with a table summarizing which data moves in each step and which stays local. The context: "only IDs travel" in practice, and the question is to fill a table with
+Step, Data that actually moves, Data that stays local. Likely steps: 1) App sends cube ID to driver. 2) Driver sends ID to storage/sealing helper. 3) Driver decrypts and verifies,
+returns handle to app. 4) Optionally, device requests provisioning server, sending token. 5) Server sends encrypted cube file back? Wait, but in the ID-only model, server never gets
+the raw bytes. So maybe the server never receives the payload. In the flow described above, server only receives encrypted token, and maybe returns the encrypted cube bytes? Actually
+it might still need to send encrypted cube file back to the device, but it never sees plain bytes. But we need to fill table with data that actually moves (IDs, tokens, encrypted
+cubes maybe) and data that stays local (plain cubes, keys). Let's propose steps:
+
+Step 1: App initiates request with cube ID.
+- Data moves: Cube ID (public).
+- Data stays local: none.
+
+Step 2: Driver communicates with storage/sealing module, verifies ID against manifest.
+- Data moves: Cube ID (again maybe to storage).
+- Data stays local: Manifest (signed), cube metadata.
+
+Step 3: Driver decrypts the cube using sealing key, verifies hash, returns handle to app.
+- Data moves: None (only handle, but no raw data).
+- Data stays local: Plain cube, sealing key, hash.
+
+Step 4: Device contacts provisioning server with encrypted token containing cube ID.
+- Data moves: Encrypted token (ciphertext), maybe token header.
+- Data stays local: Sealing key, token encryption key, local copy of cube (if needed).
+
+Step 5: Provisioning server verifies token, optionally sends encrypted cube bytes back (if needed).
+- Data moves: Encrypted cube bytes.
+- Data stays local: Server's own copy of cube, keys, token decryption key.
+
+But maybe the server doesn't send raw bytes at all; it just sends acknowledgment. But the typical scenario is that the server sends the encrypted cube. Let's consider both.
+
+Thus answer: fill table with steps. Provide concise bullet points.
+
+The question: " | Step | Data that actually moves | Data that stays local |". We should produce a table.
+
+We'll produce something like:
+
+| Step | Data that actually moves | Data that stays local |
+|------|--------------------------|-----------------------|
+| 1: App sends request | Cube ID (public) | N/A |
+| 2: Kernel driver verifies ID against manifest | Cube ID | Manifest (signed JSON) |
+| 3: Driver decrypts cube | None (no raw data) | Sealing key, decrypted cube, hash |
+| 4: Device requests provisioning server | Encrypted token (containing Cube ID) | Token encryption key, local sealed cube |
+| 5: Server responds | Encrypted cube file (ciphertext) or just token | Server’s sealing key, copy of cube, token decryption key |
+
+Alternatively we can list steps 1-5. The table rows need to be enumerated.
+
+Thus produce final answer.
+...done thinking.
+
+Here’s a compact “data‑flow” snapshot that matches the “only IDs travel” model.
+Each row shows what actually leaves the device’s kernel or user‑space and what is kept inside the local, trusted zone.
+
+| # | Step (what the software component does) | **Data that actually moves** | **Data that stays local** |
+|---|----------------------------------------|------------------------------|---------------------------|
+| 1 | **App → Kernel driver** – the app requests a cube by ID. | The **cube ID** (public 32‑byte identifier). | – |
+| 2 | **Driver → Secure‑storage helper** – the driver asks the storage module to fetch and verify the cube. | The **same cube ID** (sent over an internal IPC). | The **signed
+manifest** (JSON that maps IDs → hashes, sizes, policies). |
+| 3 | **Driver decrypts & verifies** – the storage helper uses the TPM‑sealed sealing key to decrypt the on‑disk blob, then checks the hash. | **No raw payload** – only the decryption
+key and hash are used internally. | The **sealing key** (kept in TPM), the **decrypted cube bytes** (in kernel memory), the **expected hash**. |
+| 4 | **App uses the cube** – the driver hands the app a protected file descriptor or mmap handle. | **No raw data** – only a kernel‑side handle (which the app can use, but cannot
+read/write the plain bytes). | – |
+| 5 | **Device → Provisioning server** – the device contacts a remote server to get a *re‑issue* or to validate the cube. | An **encrypted token** (≤ 512 bytes). The token is just
+ciphertext that wraps the cube ID (and maybe a nonce). | The **token‑encryption key** (public‑key or symmetric key known only to the device), the local sealed copy of the cube, the
+**local sealing key**. |
+| 6 | **Server → Device** – the server confirms the token (and, if needed, streams the cube back). | Either:<br>• An **encrypted cube file** (ciphertext only, never seen as plain
+bytes), or<br>• Just an acknowledgement/updated token. | The **server’s own copy of the cube** (encrypted on disk), the **server’s sealing key** (used only for encryption of the blob
+it will return), and the **token‑decryption key**. |
+
+**Key take‑away**
+
+- **Everything that moves is an *ID* or an *encrypted reference* to the ID** (the token, the cube ID itself, or the ciphertext of the cube if it must be re‑transferred).
+- **All plain‑text data—raw firmware, keys, hash values—remain inside the local trusted storage (kernel memory, TPM, signed manifest).**
+
+This is why the model is called “ID‑only”: the only thing that ever crosses the boundary of the trusted zone is a reference (public ID or encrypted token), never the unencrypted
+payload itself.
+
+>>> |------|--------------------------|-----------------------|
+Thinking...
+The user has a table with header rows but incomplete columns. They likely want a table summarizing steps with data that moves and stays local. The previous assistant provided such a
+table. Now user just shows a header line with separators, maybe wants to fill the table? The last assistant's output was a table with 3 columns: Step, Data that actually moves, Data
+that stays local. The user now shows a table header with columns separated by | but not content. They might want the assistant to fill it properly. We need to respond with a table.
+
+Probably the table should be:
+
+| Step | Data that actually moves | Data that stays local |
+
+But the user typed |------|--------------------------|-----------------------| maybe a mistake.
+
+We should provide the table properly with steps.
+
+Let's produce the table:
+
+| Step | Data that actually moves | Data that stays local |
+
+And fill rows. We can reuse content. Provide concise but clear.
+
+We should use markdown.
+...done thinking.
+
+| Step | Data that actually moves | Data that stays local |
+|------|--------------------------|-----------------------|
+| 1 | **Cube ID** (32‑byte public identifier) – sent from the app to the kernel driver via `ioctl` | – |
+| 2 | The **same Cube ID** – passed over an internal IPC from the driver to the secure‑storage helper | The **signed manifest** (JSON that maps IDs → hash, size, policy) |
+| 3 | **No raw payload** – the helper uses the TPM‑sealed sealing key to decrypt the on‑disk blob and then verifies the hash | The **TPM‑sealing key** (kept inside the TPM), the
+**expected hash**, the **decrypted cube bytes** (in kernel memory) |
+| 4 | **No data** – the driver hands the app a protected file descriptor/mmap handle (only a kernel‑side handle, not the plain bytes) | – |
+| 5 | **Encrypted token** (≤ 512 B) – the device sends this over a mutual‑TLS channel to the provisioning server (the token simply wraps the Cube ID) | The **token‑encryption key**
+(public‑key or symmetric key unique to the device), the local sealed copy of the cube, the **local sealing key** |
+| 6 | Either:<br>• an **encrypted cube file** (ciphertext only, never exposed as plain bytes), or<br>• a new token/acknowledgement from the server | The **server’s own encrypted copy
+of the cube** (on‑disk), the server’s **encryption key** (used only for that transmission), and the **token‑decryption key** (used by the device to unwrap the token) |
+
+**Bottom line:** Every piece of information that leaves the trusted zone is an *ID* or an *encrypted reference* to that ID; all plain‑text firmware, hashes, and secrets remain inside
+the local, protected storage.
+
+>>> | Client requests a file | List of cube‑IDs (e.g., `"cube-00001.dat", "cube-00002.dat", …`) | Raw cube bytes |
+Thinking...
+User likely wants to fill table rows: client requests a file, list of cube-IDs, raw cube bytes? They provided row: "Client requests a file | List of cube‑IDs | Raw cube bytes". They
+probably want to show what data moves vs local in a table format. They might want to complete the table with steps and data that moves. They already wrote table header. Maybe they
+want to fill rest rows. Provide table with steps and data. Provide concise summary.
+
+Let's construct table with columns: Step, Data that actually moves, Data that stays local. Include rows: Client requests file, Driver obtains cube ID list, etc. Provide rows for each
+step: "Client requests file", "Kernel driver fetches cube IDs", "Secure storage decrypts and verifies", "App uses cube", "Provisioning server returns token". Provide consistent
+format.
+
+Let's output a markdown table.
+...done thinking.
+
+Below is a compact “data‑flow” table that follows the **ID‑only** rule.
+Each row shows a logical step, the *payload that actually leaves* the trusted zone, and everything that *remains local* (inside the kernel, TPM, signed manifest, etc.).
+
+| # | Step | **Data that actually moves** | **Data that stays local** |
+|---|------|------------------------------|---------------------------|
+| 1 | **Client → Driver** – request a file (e.g. `/foo/bar.dat`) | The **file request** (path) + a **request ID** (opaque token). | – |
+| 2 | **Driver → Secure‑storage helper** – translate the request into a list of cube‑IDs | A **list of cube‑IDs** (e.g. `"cube‑00001.dat", "cube‑00002.dat", …") | The **signed
+manifest** (JSON that maps cube‑IDs → hash, size, policy). |
+| 3 | **Secure‑storage helper → TPM‑sealed helper** – fetch and decrypt each cube | **Cube ID** (used as key to locate blob) + **decryption key** (only an internal reference). | The
+**TPM‑sealed sealing key** (kept in TPM), the **expected hash** (from the manifest), the **decrypted cube bytes** (in kernel memory). |
+| 4 | **Driver → App** – hand back the cubes (or a protected handle) | **Protected handle / mmap descriptor** (no raw bytes leave the kernel). | – |
+| 5 | **Client → Provisioning server** – optional re‑issuance / validation | **Encrypted token** (≤ 512 B) that contains the cube‑ID (and a nonce). | The **token‑encryption key**
+(public‑key or symmetric key unique to the device), local sealed copy of the cube, local sealing key. |
+| 6 | **Server → Client** – return token (or new cube) | Either an **encrypted cube file** (ciphertext only) or a new **encrypted token**. | Server’s own **encrypted cube copy**
+(on‑disk), server’s **encryption key** (used only for that transmission), and the **token‑decryption key** (for the device). |
+
+**Bottom line**
+*Only identifiers and encrypted wrappers move out of the trusted zone.*
+Raw firmware bytes, hash values, and the sealing keys stay locked inside the local, protected storage.
+
+>>> | Server/Client side | The list of IDs is used to request the cubes (e.g., through an API that tells the OS “fetch cube‑00001.dat”). | No raw data sent over the network |
+Thinking...
+The user is likely asking to refine the table: "Server/Client side | The list of IDs is used to request the cubes (e.g., through an API that tells the OS “fetch cube-00001.dat”). | No
+raw data sent over the network".
+
+They want a table showing the step: Server/Client side request, the data that moves, data stays local. They wrote: | Server/Client side | The list of IDs is used to request the cubes
+(e.g., through an API that tells the OS “fetch cube‑00001.dat”). | No raw data sent over the network | So perhaps they want to complete the table with a column for "Data that actually
+moves" and "Data that stays local". They might want a more thorough step-by-step table.
+
+Thus respond with a refined table:
+
+- Step: Client requests file
+- Data moves: request path, maybe ID token
+- Data stays: manifest etc.
+
+But they want server/client side: The list of IDs is used to request the cubes (through API), no raw data over network.
+
+We could show: Server/Client side step: sends list of IDs, OS fetches cube. Data that moves: list of IDs, maybe tokens. Data stays local: raw cube bytes.
+
+Let's produce a concise table.
+
+Also mention that the client side might use the list to call OS APIs, no raw data network. On server side, the list of IDs might be used to fetch cubes from storage. Provide details.
+
+I'll create a table:
+
+| Stage | Action | Data that actually moves | Data that stays local |
+|---|---|---|---|
+| Server: Prepare request | Server constructs list of cube IDs to send to client | List of IDs (strings) | - |
+| Client: Receive list | Client receives list | List of IDs | - |
+| Client: Request each cube | Client calls OS API fetch for each ID | ID only (path) | Raw cube data stays on server (encrypted) |
+| Server: Fetch cube | Server serves cube for that ID | None (no raw data) | Raw cube bytes on server (encrypted) |
+| Client: Receive cube | Client receives encrypted cube (or handle) | Encrypted cube or handle | Raw cube data stays local (decrypted only in local secure area) |
+
+Alternatively, show that the data that actually moves is only IDs and tokens, not raw bytes.
+
+Let's respond accordingly.
+...done thinking.
+
+Below is a **minimal, “ID‑only”** view of the end‑to‑end flow between the **server** (or any provisioning host) and the **client device**.
+It highlights **what is actually transmitted** versus what remains **local** on either side.
+
+| Stage | What happens | **Data that actually moves** | **Data that stays local** |
+|-------|--------------|-----------------------------|---------------------------|
+| **1 – Server → Client** (initiation) | The server sends a *list of cube‑IDs* that the client is allowed to fetch. | A JSON / protobuf payload containing only the cube IDs (e.g.,
+`"cube‑00001.dat"`, `"cube‑00002.dat"`, …). No raw firmware or keys are in this packet. | – |
+| **2 – Client receives list** | The client stores the list and uses it to request each cube from its own OS. | – | The **list of IDs** (cached locally, used for lookup). |
+| **3 – Client requests a cube** | The client calls an OS API (e.g., `ioctl(…, FETCH_CUBE, "cube‑00001.dat")`) to pull the cube into its kernel/secure storage. | The **cube ID** (or a
+short opaque token that maps to that ID). No payload of the cube itself leaves the network. | The **raw encrypted cube bytes** stay on the server; the client receives only a *handle*
+or an *encrypted blob* that it can decrypt locally. |
+| **4 – Server serves cube** | The server, upon seeing the request for `cube‑00001.dat`, streams **only the encrypted blob** (or simply acknowledges that the client can read it from a
+local mount). | The encrypted cube file (ciphertext only). | The server’s *plain‑text* cube stays encrypted on disk. |
+| **5 – Client decrypts** | The client’s secure‑storage helper uses the TPM‑sealed key to decrypt the blob in‑memory. | – | The **TPM‑sealed key**, the **expected hash** (from the
+signed manifest), and the **decrypted cube bytes** (now only inside the trusted kernel area). |
+| **6 – Optional re‑issue / validation** | If the cube has expired or needs re‑issuance, the client sends an **encrypted token** back to the server. | An encrypted token (≤ 512 B)
+that wraps the cube‑ID + nonce. | The **token‑encryption key** (kept only on the device), the local sealed cube copy, and the sealing key. |
+| **7 – Server responds** | The server returns either a new encrypted token or, if needed, a fresh **encrypted cube**. | Either: <br>• Encrypted cube file (ciphertext) <br>• New
+encrypted token | The server’s own **encrypted cube copy** (on‑disk) and its **encryption key** (used only for that transmission). |
+
+### Take‑away
+
+- **Only IDs (or encrypted tokens that contain an ID)** cross the boundary between server and client.
+- **Raw firmware bytes, hash values, and the sealing key never leave the trusted zone**; they stay encrypted on the server and are only decrypted inside the client’s protected
+kernel/TLS/TPM enclave.
+- The OS API used on the client side is simply a *lookup* by ID; the heavy lifting (decryption, verification) is done locally.
+
+Feel free to let me know if you’d like a deeper dive into any specific step or a diagram to illustrate the flow!
+
+>>> | OS side | Looks up each ID in the secure registry, fetches the encrypted cube, decrypts it with the TPM‑protected key, verifies its hash from the signed manifest. | Entire
+⠙

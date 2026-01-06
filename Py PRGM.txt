@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+One-file harvester for Sherin_Model
+- Config: S:/Sherin_Model/sources_registry.json  (strict JSON; //comments tolerated)
+- Output: S:/Sherin_Model/data/ingest/{source}/{YYYY}Q{Q}/{source}_{since}_{until}.jsonl.gz
+- Sources supported when "enabled": patentsview_v2, crossref, openalex, pubmed, arxiv
+"""
+
+import json, gzip, time, re, sys
+from pathlib import Path
+from datetime import date, datetime
+from typing import Dict, Any, Iterable, Tuple, List, Optional
+
+import requests
+from requests.adapters import HTTPAdapter, Retry
+
+# ---------------------------- helpers -----------------------------
+
+ROOT = Path(r"S:\Sherin_Model")
+CFG_PATH = ROOT / "sources_registry.json"
+INGEST_ROOT = ROOT / "data" / "ingest"
+LOGS_ROOT = ROOT / "logs"
+
+def log(msg: str) -> None:
+    now = datetime.now().strftime("%H:%M:%S")
+    print(f"[{now}] {msg}", flush=True)
+
+def read_json_lenient(path: Path) -> Dict[str, Any]:
+    """Read JSON, tolerating BOM + //comments + /* ... */."""
+    txt = path.read_text(encoding="utf-8-sig")
+    # strip // line comments
+    txt = re.sub(r"^\s*//.*?$", "", txt, flags=re.M)
+    # strip /* block */ comments
+    txt = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+    return json.loads(txt)
+
+def make_session(headers: Dict[str, str], pause_ms: int, retry_cfg: Dict[str, Any]) -> requests.Session:
+    s = requests.Session()
+    r = Retry(
+        total=retry_cfg.get("total", 5),
+        backoff_factor=retry_cfg.get("backoff_factor", 0.5),
+        status_forcelist=tuple(retry_cfg.get("status_forcelist", [429, 500, 502, 503, 504])),
+        allowed_methods=False,  # retry all
+    )
+    s.mount("http://", HTTPAdapter(max_retries=r))
+    s.mount("https://", HTTPAdapter(max_retries=r))
+    s.headers.update(headers or {"User-Agent": "SherinHarvest/1.0"})
+    # polite throttle wrapper
+    _orig = s.request
+    def throttled(method, url, *a, **kw):
+        resp = _orig(method, url, *a, **kw)
+        time.sleep(pause_ms / 1000.0)
+        return resp
+    s.request = throttled  # type: ignore
+    return s
+
+def quarter_iter(since: str, until: str) -> Iterable[Tuple[str, str, str, str]]:
+    """Yield windows (since, until, YYYY, Q) in calendar quarters."""
+    y1, m1, d1 = map(int, since.split("-"))
+    y2, m2, d2 = map(int, until.split("-"))
+    cur = date(y1, m1, d1)
+    end = date(y2, m2, d2)
+    while cur <= end:
+        q = (cur.month - 1)//3 + 1
+        m_start = (q-1)*3 + 1
+        m_end = m_start + 2
+        win_start = date(cur.year, m_start, 1)
+        # last day of quarter:
+        if m_end == 12:
+            win_end = date(cur.year, 12, 31)
+        else:
+            win_end = date(cur.year, m_end+1, 1) - (date(cur.year, m_end+1, 1) - date(cur.year, m_end+1, 1).replace(day=1))
+        if win_end > end:
+            win_end = end
+        yield (win_start.isoformat(), win_end.isoformat(), str(cur.year), str(q))
+        # next quarter:
+        nm = m_end + 1
+        ny = cur.year + (1 if nm > 12 else 0)
+        nm = 1 if nm > 12 else nm
+        cur = date(ny, nm, 1)
+
+def jsonl_gz_open(path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    f = gzip.open(path, "ab")
+    def write(obj: Dict[str, Any]):
+        line = json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n"
+        f.write(line.encode("utf-8"))
+    return f, write
+
+def norm(txt: Optional[str]) -> str:
+    if not txt: return ""
+    return " ".join(re.sub(r"<[^>]+>", " ", str(txt)).split())
+
+# --------------------------- mappers -----------------------------
+
+def map_patentsview(p: Dict[str, Any]) -> Dict[str, Any]:
+    authors=[]
+    for i in (p.get("inventors") or []):
+        fn, ln = i.get("inventor_name_first"), i.get("inventor_name_last")
+        if ln:
+            authors.append(f"{fn} {ln}".strip() if fn else ln)
+    return {
+        "id": p.get("patent_number"),
+        "date": p.get("patent_date"),
+        "title": norm(p.get("patent_title")),
+        "abstract": norm(p.get("patent_abstract")),
+        "authors": authors,
+        "url": f"https://patentsview.org/patent/{p.get('patent_number')}",
+        "extra": {"assignees":[a.get("assignee_organization") for a in (p.get("assignees") or []) if a.get("assignee_organization")]},
+    }
+
+def map_crossref(it: Dict[str, Any]) -> Dict[str, Any]:
+    dparts = ((it.get("issued") or {}).get("date-parts") or [[]])[0]
+    y,m,d = (dparts+[1,1,1])[:3]
+    date_str = f"{int(y):04d}-{int(m):02d}-{int(d):02d}" if y else ""
+    title = it["title"][0] if isinstance(it.get("title"), list) and it["title"] else it.get("title") or ""
+    authors=[]
+    for a in it.get("author") or []:
+        g,f = a.get("given"), a.get("family")
+        if f:
+            authors.append(f"{g} {f}".strip() if g else f)
+    doi = it.get("DOI")
+    url = it.get("URL") or (f"https://doi.org/{doi}" if doi else "")
+    return {"id": doi or url, "date": date_str, "title": norm(title),
+            "abstract": norm(it.get("abstract")), "authors": authors, "url": url,
+            "extra": {"journal": (it.get("container-title") or [""])[0], "refs": it.get("reference")}}
+
+def map_openalex(it: Dict[str, Any]) -> Dict[str, Any]:
+    doi = it.get("doi") or ""
+    url = ( ((it.get("open_access") or {}).get("oa_url"))
+            or ((it.get("primary_location") or {}).get("source") or {}).get("url")
+            or (f"https://doi.org/{doi}" if doi else "") )
+    authors=[ ((a.get("author") or {}).get("display_name") or "") for a in (it.get("authorships") or []) if ((a.get("author") or {}).get("display_name")) ]
+    return {"id": doi or it.get("id") or url, "date": (it.get("publication_date") or str(it.get("publication_year") or ""))[:10],
+            "title": norm(it.get("title")), "abstract": norm(it.get("abstract")), "authors": authors, "url": url,
+            "extra": {"venue": ((it.get("host_venue") or {}).get("display_name")) or "", "citations": it.get("cited_by_count")}}
+
+def map_pubmed(uid: str, it: Dict[str, Any]) -> Dict[str, Any]:
+    authors=[a.get("name") for a in it.get("authors") or [] if a.get("name")]
+    return {"id": uid, "date": it.get("pubdate") or "", "title": norm(it.get("title")), "abstract": "",
+            "authors": authors, "url": f"https://pubmed.ncbi.nlm.nih.gov/{uid}/", "extra": {"source": it.get("source")}}
+
+def map_arxiv_entries_atom(content: bytes) -> List[Dict[str, Any]]:
+    # lightweight parser without lxml
+    txt = content.decode("utf-8", "ignore")
+    out=[]
+    for part in txt.split("<entry>")[1:]:
+        def g(tag):
+            if f"<{tag}>" in part:
+                return part.split(f"<{tag}>")[1].split(f"</{tag}>")[0].strip()
+            return ""
+        id_ = g("id"); updated = g("updated")[:10]
+        title = g("title"); summary = g("summary")
+        authors=[]
+        for ch in part.split("<author>")[1:]:
+            nm = ch.split("<name>")[1].split("</name>")[0] if "<name>" in ch else ""
+            if nm: authors.append(nm)
+        out.append({"id": id_, "date": updated, "title": norm(title), "abstract": norm(summary),
+                    "authors": authors, "url": id_, "extra": {}})
+    return out
+
+# --------------------------- runners -----------------------------
+
+def run_patentsview(sess, src, ws, wu, write) -> int:
+    payload = {
+        "q":{"_and":[{"patent_date":{"gte":ws}},{"patent_date":{"lte":wu}},{"patent_country":"US"}]},
+        "f":["patent_number","patent_date","patent_title","patent_abstract",
+             "assignees.assignee_organization","inventors.inventor_name_first","inventors.inventor_name_last"],
+        "o":{"page":1,"per_page":200}
+    }
+    seen=0
+    base = src["access"]["base_url"].rstrip("/")
+    try:
+        while True:
+            r = sess.post(f"{base}/patents/query", json=payload, timeout=120)
+            if r.status_code == 410:  # Gone -> v2 down
+                raise RuntimeError("v2 410 Gone")
+            r.raise_for_status()
+            data = r.json(); items = data.get("patents") or []
+            if not items: break
+            for p in items:
+                write(map_patentsview(p)); seen+=1
+            payload["o"]["page"] += 1
+            log(f"  PatentsView v2 {ws}..{wu} — {seen}")
+    except Exception:
+        # fallback v1 if configured
+        v1 = src["access"].get("fallback_v1")
+        if not v1: return seen
+        page=1
+        while True:
+            obj = {"q": payload["q"], "f": payload["f"], "o":{"page":page,"per_page":200}}
+            url = v1 + "?q=" + requests.utils.quote(json.dumps(obj, separators=(",",":")))
+            r = sess.get(url, timeout=120); r.raise_for_status()
+            data=r.json(); items=data.get("patents") or []
+            if not items: break
+            for p in items:
+                write(map_patentsview(p)); seen+=1
+            page += 1
+            log(f"  PatentsView v1 {ws}..{wu} — {seen}")
+    return seen
+
+def run_crossref(sess, src, ws, wu, write) -> int:
+    base = src["access"]["base_url"].rstrip("/")
+    endpoint = src["query"].get("endpoint", "/works")
+    cursor="*"; seen=0
+    while True:
+        url = f"{base}{endpoint}?filter=from-pub-date:{ws},until-pub-date:{wu}&select=DOI,title,author,issued,abstract,URL,container-title,reference&rows=200&cursor={requests.utils.quote(cursor)}"
+        r=sess.get(url, timeout=120); r.raise_for_status()
+        data=r.json(); items=(data.get("message") or {}).get("items") or []
+        if not items: break
+        for it in items:
+            write(map_crossref(it)); seen+=1
+        cursor=(data.get("message") or {}).get("next-cursor") or ""
+        if not cursor: break
+        log(f"  Crossref {ws}..{wu} — {seen}")
+    return seen
+
+def run_openalex(sess, src, ws, wu, write) -> int:
+    base = src["access"]["base_url"].rstrip("/")
+    cursor="*"; seen=0
+    while True:
+        url = f"{base}/works?filter=from_publication_date:{ws},to_publication_date:{wu}&per-page=200&cursor={requests.utils.quote(cursor)}"
+        r=sess.get(url, timeout=120); r.raise_for_status()
+        data=r.json(); items=data.get("results") or []
+        if not items: break
+        for it in items:
+            write(map_openalex(it)); seen+=1
+        cursor=(data.get("meta") or {}).get("next_cursor") or ""
+        if not cursor: break
+        log(f"  OpenAlex {ws}..{wu} — {seen}")
+    return seen
+
+def run_pubmed(sess, src, ws, wu, write) -> int:
+    base = src["access"]["base_url"].rstrip("/")
+    term = requests.utils.quote(f"({ws}:{wu})[DP]")
+    es = sess.get(f"{base}/esearch.fcgi?db=pubmed&term={term}&usehistory=y&retmode=json&retmax=0", timeout=120).json()
+    esr = es.get("esearchresult", {}); webenv=esr.get("webenv",""); qk=esr.get("querykey","")
+    retstart=0; retmax=200; seen=0
+    while True:
+        url = f"{base}/esummary.fcgi?db=pubmed&query_key={qk}&webenv={webenv}&retstart={retstart}&retmax={retmax}&retmode=json"
+        r=sess.get(url, timeout=120); r.raise_for_status()
+        data=r.json(); res=data.get("result",{}); uids=res.get("uids",[]) or []
+        if not uids: break
+        for uid in uids:
+            write(map_pubmed(uid, res.get(uid) or {})); seen+=1
+        retstart += retmax
+        log(f"  PubMed {ws}..{wu} — {seen}")
+    return seen
+
+def run_arxiv(sess, src, ws, wu, write) -> int:
+    base = src["access"]["base_url"]
+    search = requests.utils.quote("all:(physics OR astronomy OR cosmology OR machine OR learning OR computer OR mathematics)")
+    start=0; step=200; seen=0
+    while True:
+        url = f"{base}?search_query={search}&start={start}&max_results={step}&sortBy=lastUpdatedDate&sortOrder=ascending"
+        r=sess.get(url, timeout=120); r.raise_for_status()
+        entries = map_arxiv_entries_atom(r.content)
+        if not entries: break
+        for e in entries:
+            if e["date"] and (e["date"] < ws or e["date"] > wu):
+                continue
+            write(e); seen+=1
+        start += step
+        log(f"  arXiv {ws}..{wu} — {seen}")
+        if len(entries)<step: break
+    return seen
+
+RUNNERS = {
+    "patentsview_v2": run_patentsview,
+    "crossref":       run_crossref,
+    "openalex":       run_openalex,
+    "pubmed":         run_pubmed,
+    "arxiv":          run_arxiv,
+}
+
+# ----------------------------- main -----------------------------
+
+def main() -> None:
+    if not CFG_PATH.exists():
+        print(f"Config not found: {CFG_PATH}", file=sys.stderr); sys.exit(2)
+    cfg = read_json_lenient(CFG_PATH)
+
+    since = cfg.get("runner_defaults", {}).get("since", "1500-01-01")
+    until = cfg.get("runner_defaults", {}).get("until", "2025-12-31")
+    http = cfg.get("runner_defaults", {}).get("http", {})
+    pause_ms = http.get("pause_ms", 250)
+    headers = http.get("headers", {"User-Agent":"SherinHarvest/1.0 (+local)"})
+    retry_cfg = http.get("retry", {"total":5,"backoff_factor":0.5,"status_forcelist":[429,500,502,503,504]})
+
+    sess = make_session(headers, pause_ms, retry_cfg)
+    LOGS_ROOT.mkdir(parents=True, exist_ok=True)
+
+    enabled = [s for s in cfg.get("sources", []) if s.get("enabled")]
+    log(f"▶ Harvest starting for {len(enabled)} sources; window {since} → {until}")
+
+    for src in enabled:
+        sid = src["id"]
+        runner = RUNNERS.get(sid)
+        if not runner:
+            log(f"Skipping unsupported source: {sid}")
+            continue
+
+        log(f"\n=== [{sid}] ===")
+        for ws, wu, yyyy, q in quarter_iter(since, until):
+            out_dir = INGEST_ROOT / sid / f"{yyyy}Q{q}"
+            out_path = out_dir / f"{sid}_{ws}_{wu}.jsonl.gz"
+            if out_path.exists() and out_path.stat().st_size > 0:
+                log(f"Skip existing: {out_path.name}")
+                continue
+            fh, write = jsonl_gz_open(out_path)
+            try:
+                log(f"Window {ws} → {wu}")
+                n = runner(sess, src, ws, wu, write)
+                fh.close()
+                log(f"Wrote {n} records → {out_path.name}")
+            except Exception as e:
+                fh.close()
+                log(f"ERROR window {ws}..{wu}: {e}")
+
+    log("\n✅ Harvest loop finished. Check data/ingest/ and logs/.")
+
+if __name__ == "__main__":
+    main()

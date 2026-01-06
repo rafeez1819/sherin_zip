@@ -1,0 +1,34 @@
+pip install --upgrade huggingface_hub
+hf auth login
+
+
+
+
+from huggingface_hub import hf_hub_download
+from pathlib import Path
+
+DEST = r"D:\Sherin_OS\models"
+Path(DEST).mkdir(parents=True, exist_ok=True)
+
+def fetch(repo_id: str, filename: str):
+    print(f"➡ Downloading {repo_id} / {filename}")
+    path = hf_hub_download(
+        repo_id=repo_id,
+        filename=filename,
+        local_dir=DEST,
+        local_dir_use_symlinks=False,
+        resume_download=True,   # resume supported
+        token=True              # use saved login/token
+    )
+    p = Path(path)
+    print(f"✅ Saved: {p.name}  {(p.stat().st_size/1024**3):.2f} GB")
+
+# Change the quant if you prefer (Q5_K_M, Q8_0, etc.)
+fetch("meta-llama/Llama-4-Scout-17B-16E-Instruct", "Llama-4-Scout-17B-16E-Instruct.Q4_K_M.gguf")
+fetch("TheBloke/Maverick-13B-GGUF",               "Maverick-13B.Q4_K_M.gguf")
+
+print("\n📦 Done.")
+
+
+
+
